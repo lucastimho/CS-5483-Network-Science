@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{geometry}
+
+\geometry{a4paper, margin=1in}
+
+\begin{document}
+
+\section*{Project 2 Rubric}
+
+\noindent\begin{tabularx}{\textwidth}{|l|c|X|X|X|c|}
+\hline
+\textbf{Criteria} & \textbf{Points} & \multicolumn{3}{c|}{\textbf{Ratings}} & \textbf{Pts} \\
+\cline{3-5}
+& & \textbf{Full Marks - Exceeds} & \textbf{Meets} & \textbf{Approaching} & \\
+\hline
+\textbf{Centrality Analysis} & 20 pts & 16 pts & 12 pts & 0 pts & 20 pts \\
+& \textbf{Full Marks - Exceeds} & \textbf{Meets} & \textbf{Approaching} & \textbf{Not Yet} & \\
+& $\bullet$ Exceeds (20): Correct degree, betweenness, closeness, eigenvector; handles disconnected graphs appropriately for eigenvector; clear Top-5 tables for each; one readable visualization with node size tied to a named centrality; comparison explains overlaps and divergences with structural reasons. & All four measures computed with minor issues; Top-5 shows; visualization present but lightly labeled; comparison mostly descriptive. & One measure missing or incorrect; Top-5 unclear; visualization not tied to a specific measure; comparison thin. & Measures largely missing or incorrect; no meaningful comparison or plot. & \\
+\hline
+\textbf{Cohesion Substructures (k-plexes, k-components, k-clans)} & 20 pts & 16 pts & 12 pts & 0 pts & 20 pts \\
+& \textbf{Full Marks - Exceeds} & \textbf{Meets} & \textbf{Approaching} & \textbf{Not Yet} & \\
+& Correct k-components with size summary; justified strategy for k-clans and k-plexes with stated k values and scalability notes; overlaps analysis lists nodes recurring across structures and interprets what that means for cohesion. & k-components correct; workable heuristics for k-clans or k-plexes with brief justification; overlap summary present with basic interpretation. & One measure is missing or incorrect; Top-5 unclear; visualization is not linked to a specific measure; comparison is weak. & Outputs incorrect or missing; no discussion of method choices. & \\
+\hline
+\textbf{Clustering and Structural Balance} & 20 pts & 16 pts & 12 pts & 0 pts & 20 pts \\
+& \textbf{Full Marks - Exceeds} & \textbf{Meets} & \textbf{Approaching} & \textbf{Not Yet} & \\
+& Average local and global clustering reported correctly; $ER_{k}$ $p=2m/n(n-1)$ comparison constructed and interpreted; signed edges assigned with stated seed and proportion; balanced triad fraction computed with correct criterion and method; $\pm$ samples, sampling design and uncertainty noted; comparison to random expectation is accurate; means for cohesion. & Clustering numbers correct; $ER$ comparison present but lightly justified; signed-triad analysis correct with minimal method details. & One clustering metric is missing, or the $ER$ comparison is weak; signed analysis is present, but the method is unclear, or the criterion is misapplied in some cases. & Key metrics missing or incorrect; no valid balance analysis. & \\
+\hline
+\textbf{Similarity Measures (Jaccard, Cosine, Adamic-Adar)} & 20 pts & 16 pts & 12 pts & 0 pts & 20 pts \\
+& \textbf{Full Marks - Exceeds} & \textbf{Meets} & \textbf{Approaching} & \textbf{Not Yet} & \\
+& About 50 sampled pairs correct Jaccard, Adamic-Adar, and neighbor-set cosine; Top-10 per metric shows; cross-metric agreement analyzed with reasons tied to neighborhood size and hub effects. & All three metrics computed with minor issues; rankings shown; brief comparison. & One metric missing or miscomputed; rankings poorly presented; minimal interpretation. & Metrics largely absent or incorrect. & \\
+\hline
+\textbf{Communities and Shortest Paths} & 20 pts & 16 pts & 12 pts & 0 pts & 20 pts \\
+& \textbf{Full Marks - Exceeds} & \textbf{Meets} & \textbf{Approaching} & \textbf{Not Yet} & \\
+& Community detection via Geuvain--Newman first one to two levels or Louvain with citation and version; counts and size summary tabulated or visualized; average shortest path length on the LCC when needed; five sampled pairs compared to the average with interpretation of small-world behavior and relation to communities. & Community method correct with summary; path stats computed with brief comparison. & Community outputs partial or mislabeled; path analysis incomplete. & Community or path analysis missing or incorrect. & \\
+\hline
+\multicolumn{5}{|r|}{\textbf{Total Points:}} & \textbf{100} \\
+\hline
+\end{tabularx}
+
+\end{document}
