@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor} % Required for row/column coloring
+\usepackage{array} % Required for >{} typesetting
+\usepackage{longtable} % For tables spanning multiple pages if needed, though tabular works for single page
+\usepackage{enumitem} % For custom list environments
+
+% Define a command for the points in the first column
+\newcommand{\points}[1]{\hfill\textbf{#1 pts}}
+
+\begin{document}
+
+\begin{longtable}{|p{4.2cm}|p{3.1cm}|p{3.1cm}|p{3.1cm}|p{1.2cm}|}
+\hline
+\rowcolor[gray]{0.9} % Header row color
+\textbf{Criterion} & \textbf{25 pts Full Marks} & \textbf{20 pts Meets} & \textbf{15 pts Approaching} & \textbf{0 pts No Marks} \\
+\hline
+\endhead
+
+\textbf{This criterion is linked to a Learning Outcome Algorithm \& Complexity} \points{25} &
+\textbf{Exceeds (25):} Correct components/triangles/diameter method; Dijkstra and APSP logic correct (or justified alternative); Betweenness (full or sampled) with Top-5; runtime table/plot across sizes with thoughtful big-O commentary. &
+\textbf{Meets (20):} All tasks attempted; small issues in a method or measurement; runtime study present but brief. &
+\textbf{Approaching (15):} One or more algorithm outputs partial/incorrect; runtime study thin or inconsistent. &
+\textbf{Not Yet (0):} Largely missing or incorrect. \\
+\hline
+
+\textbf{This criterion is linked to a Learning Outcome Connectivity \& Flow} \points{10} &
+\textbf{Exceeds (10):} Max-flow/min-cut reported for 3 pairs with good interpretation; K-disjoint paths for 5 pairs (K=2,3) computed correctly; concise robustness comments. &
+\textbf{Meets (8):} Correct calculations with limited interpretation. &
+\textbf{Approaching (6):} Partial results or unclear labeling. &
+\textbf{Not Yet (0):} Missing/incorrect. \\
+\hline
+
+\textbf{This criterion is linked to a Learning Outcome Measurement Error \& Link Prediction} \points{20} &
+\textbf{Exceeds (20):} Rigorous holdout $\times$3 methods implemented; AUC \& R@K (20,100) computed correctly; one evaluation plot; clear discussion of which method works best and why. &
+\textbf{Meets (16):} Metrics and plot present with minor issues; brief discussion. &
+\textbf{Approaching (12):} One metric missing/miscomputed or evaluation setup weak. &
+\textbf{Not Yet (0):} Largely missing. \\
+\hline
+
+\textbf{This criterion is linked to a Learning Outcome Real-World Structure} \points{25} &
+\textbf{Exceeds (25):} Degree distribution \& fit (power-law MLE alternative) reported correctly; centrality/clustering distributions well explained; assortativity computed and interpreted in context. &
+\textbf{Meets (20):} Most analyses correct; lighter interpretation or minor plotting issues. &
+\textbf{Approaching (15):} Missing one analysis or weak methodology/interpretation. &
+\textbf{Not Yet (0):} Missing/incorrect. \\
+\hline
+
+\textbf{This criterion is linked to a Learning Outcome Random Models Comparison} \points{15} &
+\textbf{Exceeds (15):} ER, BA, Configuration generated with sensible parameters; comparison table complete; clear, fair commentary on fit and gaps. &
+\textbf{Meets (12):} Models produced; comparison present but brief. &
+\textbf{Approaching (9):} One model or statistic missing; unclear comparison. &
+\textbf{Not Yet (0):} Missing/incorrect. \\
+\hline
+
+\textbf{This criterion is linked to a Learning Outcome Mini Write-up} \points{5} &
+\textbf{Exceeds (5):} Clear, concise synthesis; figures/tables referenced; citations and limitations included. &
+\textbf{Meets (4):} Mostly clear; minor gaps. &
+\textbf{Approaching (3):} Superficial or hard to follow. &
+\textbf{Not Yet (0):} Absent. \\
+\hline
+\end{longtable}
+
+\end{document}
