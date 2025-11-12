@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{array}
+\usepackage{booktabs} % For better horizontal lines (toprule, midrule, bottomrule)
+\usepackage{geometry} % To adjust margins for a wider table
+
+\geometry{a4paper, margin=1in} % Set a standard margin
+
+\begin{document}
+
+\section*{Research Paper Video Rubric}
+
+\begin{table}[h!]
+    \centering
+    \caption{Research Paper Video Rubric Breakdown}
+    \label{tab:rubric}
+    \begin{tabular}{p{0.35\linewidth} p{0.45\linewidth} c c c}
+        \toprule
+        \textbf{Criteria} & \textbf{Description} & \textbf{Ratings} & \textbf{Pts} \\
+        \midrule
+        \textbf{Understanding of Paper (25 pts)} & Demonstrates clear and accurate understanding of the paper's problem, methods, and findings. Explains technical concepts correctly and in own words. & 0 pts $\vert$ Full Marks $\vert$ No Marks & 25 pts \\
+        \midrule
+        \textbf{Clarity and Structure (20 pts)} & Presentation is well-organized, logical, and easy to follow. Flow between sections is smooth. Terminology and visuals are used appropriately. & 0 pts $\vert$ Full Marks $\vert$ No Marks & 20 pts \\
+        \midrule
+        \textbf{Depth of Analysis and Critical Thinking (20 pts)} & Goes beyond summarizing; discusses implications, strengths, weaknesses, and potential future work. & 0 pts $\vert$ Full Marks $\vert$ No Marks & 20 pts \\
+        \midrule
+        \textbf{Presentation Quality (15 pts)} & Slides are readable and visually engaging; narration is clear and audible; timing is appropriate. & 0 pts $\vert$ Full Marks $\vert$ No Marks & 15 pts \\
+        \midrule
+        \textbf{Engagement and Timing (10 pts)} & Holds audience interest; presentation length is within 18--20 minutes. & 0 pts $\vert$ Full Marks $\vert$ No Marks & 10 pts \\
+        \midrule
+        \textbf{Peer Review Contribution (10 pts)} & Provides thoughtful, constructive, and specific feedback to peers. Completes reviews on time. & 0 pts $\vert$ Full Marks $\vert$ No Marks & 10 pts \\
+        \bottomrule
+        \multicolumn{4}{r}{\textbf{Total Points: 100}} \\ % Total Points row at the end
+    \end{tabular}
+\end{table}
+
+\end{document}
