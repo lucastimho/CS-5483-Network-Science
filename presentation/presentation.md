@@ -4,7 +4,7 @@ theme: default
 paginate: true
 style: |
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-  
+
   section {
     font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
     background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
@@ -12,7 +12,7 @@ style: |
     padding: 40px 60px 35px 60px;
     overflow: visible;
   }
-  
+
   h1 {
     color: #1a237e;
     border-bottom: 4px solid #3f51b5;
@@ -22,7 +22,7 @@ style: |
     font-size: 2em;
     letter-spacing: -0.5px;
   }
-  
+
   h2 {
     color: #283593;
     margin-top: 8px;
@@ -32,7 +32,7 @@ style: |
     border-left: 5px solid #5c6bc0;
     padding-left: 12px;
   }
-  
+
   h3 {
     color: #3949ab;
     font-weight: 600;
@@ -40,22 +40,22 @@ style: |
     margin-top: 6px;
     margin-bottom: 6px;
   }
-  
+
   ul, ol {
     line-height: 1.4;
     margin: 6px 0;
   }
-  
+
   li {
     margin: 3px 0;
     padding-left: 5px;
   }
-  
+
   strong {
     color: #1a237e;
     font-weight: 600;
   }
-  
+
   code {
     background-color: #e8eaf6;
     color: #1a237e;
@@ -64,7 +64,7 @@ style: |
     font-family: 'Consolas', 'Monaco', monospace;
     font-size: 0.9em;
   }
-  
+
   table {
     border-collapse: collapse;
     width: 100%;
@@ -74,7 +74,7 @@ style: |
     overflow: hidden;
     font-size: 0.95em;
   }
-  
+
   th {
     background: linear-gradient(135deg, #3f51b5 0%, #5c6bc0 100%);
     color: white;
@@ -82,25 +82,25 @@ style: |
     text-align: left;
     font-weight: 600;
   }
-  
+
   td {
     padding: 10px 12px;
     border-bottom: 1px solid #e0e0e0;
   }
-  
+
   tr:last-child td {
     border-bottom: none;
   }
-  
+
   tr:nth-child(even) {
     background-color: #f5f5f5;
   }
-  
+
   tr:hover {
     background-color: #e8eaf6;
     transition: background-color 0.2s;
   }
-  
+
   blockquote {
     border-left: 4px solid #5c6bc0;
     padding-left: 20px;
@@ -108,7 +108,7 @@ style: |
     color: #424242;
     font-style: italic;
   }
-  
+
   section.title {
     background: linear-gradient(135deg, #1a237e 0%, #3f51b5 50%, #5c6bc0 100%);
     color: white;
@@ -117,20 +117,20 @@ style: |
     flex-direction: column;
     justify-content: center;
   }
-  
+
   section.title h1 {
     color: white;
     border: none;
     font-size: 2.8em;
     margin-bottom: 30px;
   }
-  
+
   section.title p {
     font-size: 1.3em;
     opacity: 0.95;
     margin: 10px 0;
   }
-  
+
   section.title strong {
     color: white;
     font-size: 1.1em;
@@ -145,8 +145,8 @@ style: |
 
 **Eric Yanchenko, Tsuyoshi Murata, Petter Holme**
 
-*Applied Network Science, 2024*  
-*DOI: 10.1007/s41109-024-00625-3*
+_Applied Network Science, 2024_  
+_DOI: 10.1007/s41109-024-00625-3_
 
 ---
 
@@ -157,11 +157,13 @@ style: |
 **Paper Title:** Influence maximization on temporal networks: a review
 
 **Authors:**
+
 - Eric Yanchenko
-- Tsuyoshi Murata  
+- Tsuyoshi Murata
 - Petter Holme
 
 **Publication:**
+
 - **Journal:** Applied Network Science
 - **Year:** 2024
 - **DOI:** 10.1007/s41109-024-00625-3
@@ -176,17 +178,17 @@ style: |
 
 ### Research Significance
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0;">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 3px 0;">
 
-<div style="background: #fff3e0; padding: 10px; border-radius: 8px; border-left: 4px solid #ff9800; font-size: 0.8em; line-height: 1.3;">
+<div style="background: #fff3e0; padding: 6px; border-radius: 6px; border-left: 3px solid #ff9800; font-size: 0.72em; line-height: 1.2;">
 
 **Temporal dynamics in real-world networks**
 
-Most real-world networks (social, biological, communication) exhibit significant temporal variation
+Most real-world networks exhibit significant temporal variation
 
 </div>
 
-<div style="background: #e1f5fe; padding: 10px; border-radius: 8px; border-left: 4px solid #03a9f4; font-size: 0.8em; line-height: 1.3;">
+<div style="background: #e1f5fe; padding: 6px; border-radius: 6px; border-left: 3px solid #03a9f4; font-size: 0.72em; line-height: 1.2;">
 
 **Temporal ordering effects**
 
@@ -194,7 +196,7 @@ The temporal sequence of interactions substantially impacts information diffusio
 
 </div>
 
-<div style="background: #f3e5f5; padding: 10px; border-radius: 8px; border-left: 4px solid #9c27b0; font-size: 0.8em; line-height: 1.3;">
+<div style="background: #f3e5f5; padding: 6px; border-radius: 6px; border-left: 3px solid #9c27b0; font-size: 0.72em; line-height: 1.2;">
 
 **Limitations of static network models**
 
@@ -202,14 +204,16 @@ Traditional algorithms assume static topologies, failing to capture temporal dyn
 
 </div>
 
-<div style="background: #e8f5e9; padding: 10px; border-radius: 8px; border-left: 4px solid #4caf50; font-size: 0.8em; line-height: 1.3;">
+<div style="background: #e8f5e9; padding: 6px; border-radius: 6px; border-left: 3px solid #4caf50; font-size: 0.72em; line-height: 1.2;">
 
 **Practical applications**
 
+<div style="margin-top: 2px; line-height: 1.15;">
 - Viral marketing campaigns
 - Information dissemination
 - Public health interventions
 - Rumor control
+</div>
 
 </div>
 
@@ -267,13 +271,14 @@ Real-world networks are characterized by large scale and continuous temporal evo
 
 **Problem formulation**
 
-Given a network *G* and budget *k*, select *k* nodes (seed set) to maximize expected influence spread under a specified diffusion model
+Given a network _G_ and budget _k_, select _k_ nodes (seed set) to maximize expected influence spread under a specified diffusion model
 
 **Computational complexity**
 
 Established as **NP-hard** optimization problem
 
 **Algorithmic approaches:**
+
 - Greedy algorithms with Monte Carlo simulation
 - CELF (Cost-Effective Lazy Forward) optimization
 - Heuristic approaches based on centrality measures
@@ -295,6 +300,7 @@ Established as **NP-hard** optimization problem
 Networks where edges are annotated with temporal information (timestamps or time intervals)
 
 **Representation methods:**
+
 - Time-ordered edge lists
 - Time-sliced network snapshots
 - Temporal motif structures
@@ -560,11 +566,11 @@ Method performance exhibits significant variation across different network types
 
 <div style="margin: 15px 0;">
 
-| Approach | Accuracy | Efficiency | Scalability |
-|----------|----------|------------|-------------|
-| **Exact Temporal** | High | Low | Poor |
-| **Snapshot-based** | Medium | Medium | Good |
-| **Heuristic** | Low-Medium | High | Excellent |
+| Approach           | Accuracy   | Efficiency | Scalability |
+| ------------------ | ---------- | ---------- | ----------- |
+| **Exact Temporal** | High       | Low        | Poor        |
+| **Snapshot-based** | Medium     | Medium     | Good        |
+| **Heuristic**      | Low-Medium | High       | Excellent   |
 
 </div>
 
@@ -748,30 +754,35 @@ Methods must account for incomplete or uncertain temporal network data
 <strong>Adaptive algorithms</strong>
 
 Development of methods that learn and adapt to network dynamics
+
 </div>
 
 <div style="background: linear-gradient(135deg, #bbdefb 0%, #e3f2fd 100%); padding: 8px; border-radius: 8px; font-size: 0.8em; line-height: 1.25;">
 <strong>Streaming algorithms</strong>
 
 Real-time influence maximization for continuously evolving networks
+
 </div>
 
 <div style="background: linear-gradient(135deg, #fff9c4 0%, #fffde7 100%); padding: 8px; border-radius: 8px; font-size: 0.8em; line-height: 1.25;">
 <strong>Multi-layer temporal networks</strong>
 
 Extension of methods to multiplex and multi-layer temporal network structures
+
 </div>
 
 <div style="background: linear-gradient(135deg, #f8bbd0 0%, #fce4ec 100%); padding: 8px; border-radius: 8px; font-size: 0.8em; line-height: 1.25;">
 <strong>Fairness considerations</strong>
 
 Integration of fairness constraints to ensure diverse seed selection
+
 </div>
 
 <div style="background: linear-gradient(135deg, #e1bee7 0%, #f3e5f5 100%); padding: 8px; border-radius: 8px; grid-column: 1 / -1; font-size: 0.8em; line-height: 1.25;">
 <strong>Privacy-preserving methods</strong>
 
 Development of methods suitable for sensitive network data
+
 </div>
 
 </div>
@@ -788,30 +799,35 @@ Development of methods suitable for sensitive network data
 <strong>1. Benchmark datasets</strong>
 
 Development of standardized temporal network datasets for comparative evaluation
+
 </div>
 
 <div style="background: #e0f2f1; padding: 10px; border-radius: 8px; border-left: 5px solid #009688; font-size: 0.85em; line-height: 1.4;">
 <strong>2. Unified framework</strong>
 
 Construction of a general theoretical framework for temporal influence maximization
+
 </div>
 
 <div style="background: #fff3e0; padding: 10px; border-radius: 8px; border-left: 5px solid #ff9800; font-size: 0.85em; line-height: 1.4;">
 <strong>3. Theoretical analysis</strong>
 
 Advancement of complexity analysis and approximation ratio results
+
 </div>
 
 <div style="background: #fce4ec; padding: 10px; border-radius: 8px; border-left: 5px solid #e91e63; font-size: 0.85em; line-height: 1.4;">
 <strong>4. Empirical validation</strong>
 
 Additional case studies across diverse application domains
+
 </div>
 
 <div style="background: #e1bee7; padding: 10px; border-radius: 8px; border-left: 5px solid #9c27b0; font-size: 0.85em; line-height: 1.4;">
 <strong>5. Open-source implementations</strong>
 
 Development of accessible software tools for practitioners
+
 </div>
 
 </div>
@@ -844,7 +860,6 @@ Development of accessible software tools for practitioners
 
 <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 15px 0; border-left: 6px solid #3f51b5; font-size: 0.95em;">
 
-Yanchenko, E., Murata, T., & Holme, P. (2024). Influence maximization on temporal networks: a review. *Applied Network Science*. https://doi.org/10.1007/s41109-024-00625-3
+Yanchenko, E., Murata, T., & Holme, P. (2024). Influence maximization on temporal networks: a review. _Applied Network Science_. https://doi.org/10.1007/s41109-024-00625-3
 
 </div>
-
