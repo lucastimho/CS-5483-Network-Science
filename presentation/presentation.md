@@ -62,17 +62,23 @@ We seek the optimal set $\mathbf{S^*}$ that maximizes expected influence $\sigma
 1. **NP-hard:** Finding globally optimal seed set $\mathbf{S^*}$
 2. **#P-hard:** Calculating expected influence spread $\sigma(\mathbf{S})$ for many models
 
-## Core Diffusion Mechanisms
+<!-- Speaker Notes: Define the IM function and immediately state the complexity class challenges. Target: 1 minute 00 seconds -->
+
+---
+
+# Core Diffusion Mechanisms
+
+## Three Fundamental Models
 
 - **Independent Cascade (IC):** Probabilistic, single activation opportunity
 - **Susceptible-Infected-Recovered (SIR):** Epidemiological framework with recovery ($\mu > 0$)
 - **Linear Threshold (LT):** Accumulation model with personal thresholds
 
-<!-- Speaker Notes: Define the IM function and immediately state the complexity class challenges. Target: 2 minutes 00 seconds -->
+<!-- Speaker Notes: Explain the three core diffusion mechanisms used to model influence spread. Target: 1 minute 00 seconds -->
 
 ---
 
-# Static Networks: Submodularity and Greedy Guarantees
+# Static Networks: Submodularity
 
 ## Key Properties
 
