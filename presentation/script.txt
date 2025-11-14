@@ -1,50 +1,85 @@
 ------- Slide 1 -------
-Hello. This presentation offers a critical review of the paper, "Influence maximization on temporal networks: a review," authored by Eric Yanchenko, Tsuyoshi Murata, and Petter Holme, and published in Applied Network Science in 2024. This review article furnishes a crucial synthesis of the methodologies employed to address the challenge of Influence Maximization (IM), particularly within the domain of temporal networks.
-
-The fundamental objective of Influence Maximization involves identifying a small, optimal set of "seed" nodes to maximize the resultant dissemination of influence—whether it be information, a commercial product, or a contagious agent—throughout a network structure. Although this problem has been the subject of extensive investigation within static network environments, this review is devoted exclusively to the significantly more complex scenario in which the underlying network structure undergoes continuous variation over time, a structure defined as a temporal network. This configuration represents the typical real-world setting, and the paper’s contribution lies in its systematic categorization of the diverse algorithmic approaches developed to manage this inherent dynamism. Consequently, it stands as an indispensable reference for researchers operating in network science, viral marketing, or epidemiology, with a particular strength in its focus on the practical deployability of these algorithms.
+Good day. My name is Lucas Ho, and I am pleased to present a review of the field of Influence Maximization on Temporal Networks. This analysis is grounded in the critical review published by Yanchenko, Murata, and Holme in Applied Network Science in 2024.
 ------- Slide 2 -------
-The discussion commences with an examination of the problem statement and its underlying motivation, which collectively constitute the fundamental thesis of this review. The objective of Influence Maximization is expressed in a straightforward manner: to identify the optimal k nodes, denoted as the seed set S, that maximize the ultimate expected influence spread sigma(S). The paper emphasizes that this is not merely an abstract concern; rather, it possesses vital real-world applicability across numerous domains. These applications range from optimizing viral marketing campaigns to the strategic dissemination of public health information, such as HIV prevention among challenging-to-reach populations like homeless youth—an application discussed in meticulous detail by the authors. The capacity to maximize dissemination in these contexts is therefore paramount.
+The paper, titled "Influence maximization on temporal networks: a review," serves as a foundational resource for this domain.
 
-Nevertheless, the principal impetus for this review stems from the observation that the majority of foundational research, subsequent to Kempe et al.’s influential publication, was predicated upon the static network assumption, wherein nodes and edges remain fixed. This assumption is substantially invalidated in practically all real-world contexts, where connection patterns are subject to hourly variation, social media networks continually evolve, and communication links are transient.
+Its primary function is to provide a cohesive framework for understanding the diverse methods developed to maximize the spread of influence. It specifically addresses networks characterized by a constantly changing structure over time, and it is a critical resource for understanding diffusion in these dynamic systems.
 ------- Slide 3 -------
-As explicitly articulated in the paper, disregarding this inherent dynamism and employing a simplified, aggregated network—treating the structure as static—results in reliably substandard performance. This structural variation is not a peripheral consideration; it represents a fundamental element of the diffusion process. Consequently, the central difficulty of Temporal IM lies in accurately modeling the intricate interplay between the dynamic evolution of the network's edges and the temporal dependence of the spreading influence. The necessity for entirely novel algorithmic paradigms is therefore evident, which leads to a consideration of the background concepts.
+The motivation for this research is clear and twofold.
+
+On one hand, we have the Core Problem: Most real-world networked systems exhibit profound temporal variation. Whether we are modeling social networks, biological interactions, or infrastructure, links form and disappear dynamically. Crucially, the paper emphasizes that this temporal dynamism is essential—it greatly impacts the diffusion rate and extent. Ignoring it is a fundamental modeling error.
+
+On the other hand, we have the practical Influence Maximization (IM) Problem. Our objective is to select a small seed set of nodes to maximize the resulting influence spread.
+
+Solving this problem is challenging due to three critical, and often compounded, challenges:
+
+Calculating the expected influence spread is an intractable problem, categorized as #P-hard.
+
+Selecting the optimal seed set is fundamentally an NP-hard problem.
+
+We face the inherent complexity of simultaneously managing both the dynamic edge sets and the intricate diffusion processes that operate over them.
 ------- Slide 4 -------
-Prior to the discussion of IM algorithms, the paper delineates the established diffusion models, which are instrumental in defining the dynamics subject to maximization. The three most frequently encountered models are the Independent Cascade (IC), the Linear Threshold (LT), and the Susceptible-Infected-Recovered (SIR) model.
+We begin by formalizing the network structure. A temporal network $\mathbf{G}$ is represented as a sequence of graph snapshots: $G = (G_0, \ldots, G_{T-1})$.
+
+The propagation of influence is governed by well-established Diffusion Mechanisms, primarily the Independent Cascade (IC), the Linear Threshold (LT), and the Susceptible-Infected-Recovered (SIR) models. Our goal remains maximizing the Total influence spread, $\sigma(S)$, which is the expected number of influenced nodes for a given seed set $S$.
+
+However, we immediately face the Submodularity Challenge. The efficacy of the classic greedy algorithm relies on the property of submodularity, which essentially guarantees diminishing returns when adding more nodes to the seed set. In temporal networks, this property is often violated. For instance, the SIR model strictly loses submodularity when the recovery probability, $\mu$, is greater than zero. This theoretical concern raises immediate questions about the performance guarantees of the standard greedy approach.
 ------- Slide 5 -------
-The Independent Cascade model is widely prevalent. In this paradigm, an influenced or "infected" node is afforded only a single opportunity to activate each of its neighbors with a probability p_{ij}. Subsequent to this attempt, regardless of success, the node ceases to propagate influence and becomes inactive. When this model is adapted for temporal networks, it is referred to as the Transient Evolving IC (tEIC) model, wherein the activation attempt upon neighbor j is contingent upon the existence of the link (i, j) within the current time snapshot.
+The paper categorizes the existing literature into two main methodological paradigms:
+
+First, Single Seeding. This approach is the direct extension of the static problem, where all chosen seed nodes are activated simultaneously at the beginning, $t=0$.
+
+Second, Multiple Seeding. This paradigm addresses the dynamic network evolution by activating nodes at different time points or updating the seed set as the process evolves. It comprises three distinct problem formulations: sequential seeding, maintenance seeding, and node probing.
 ------- Slide 6 -------
-Conversely, the Linear Threshold model operates on a distinct mechanism. Each node is randomly assigned an activation threshold, and each incoming edge is endowed with a weight. A node achieves activation if the aggregate weight contributed by its currently infected neighbors surpasses that node's predefined threshold. The temporal adaptation, tELT, limits this accumulation of weight exclusively to links that are active in the present network snapshot.
+Focusing first on Single Seeding, we observe a clear trade-off across three strategic approaches:
 
-Lastly, the SIR model is predominantly utilized in epidemiological contexts. This model resembles the IC model, but an infected node persists in spreading influence across successive time steps until it "recovers" with probability $\mu$ and loses the ability to infect other nodes. The selection of the appropriate diffusion model constitutes a critical determinant in the IM problem, a point emphasized later in the paper's critical reflection.
+The Greedy Algorithm remains the theoretical Gold Standard. It is highly computationally intensive, requiring numerous Monte Carlo simulations to accurately calculate the marginal gain of adding each candidate node.
+
+Probability-based Approximation Methods offer a balanced solution. These methods efficiently estimate $\sigma(S)$ by calculating the probability of activation, $\pi_i(t)$, over time. Crucially, they have been shown to be two orders of magnitude faster than the full greedy simulation, making them the preferred method for many practitioners.
+
+Node Ranking Heuristics represent the fastest approach. They rely on pre-calculated metrics like dynamic centrality or entropy, avoiding influence calculation entirely. The drawback is that they offer no theoretical guarantees and are susceptible to influence overlap.
 ------- Slide 7 -------
-The primary scholarly contribution of this review is the unambiguous classification of temporal IM methodologies into two overarching paradigms: Single Seeding and Multiple Seedings.
-
-Within the Single Seeding framework, all $k$ seed nodes are chosen and activated concurrently at the initial time point, t=0. This approach constitutes the direct extrapolation of the conventional static IM problem. Given that the direct computation of influence spread is a computationally intractable problem—specifically, it is NP-hard—the algorithms in this category are commonly grouped into three classifications: the Greedy Algorithm, which offers strong theoretical guarantees but incurs substantial computational expense owing to recurrent Monte Carlo simulations; Probability Estimation methods, which utilize analytical expressions for a considerably expedited approximation of the influence spread; and Node Ranking Heuristics, which represent the most rapid approach, ranking nodes based on metrics such as dynamic degree or centrality, albeit without theoretical assurances of optimality.
+Despite the theoretical concern regarding the loss of submodularity, empirical findings provide reassurance. The greedy algorithm, when applied to temporal networks, is shown to be empirically effectively submodular. In practice, it consistently yields results within 97% of the optimal solution on real-world networks. This finding largely mitigates the impact of the theoretical violation for applied purposes.
 ------- Slide 8 -------
-Conversely, the Multiple Seedings paradigm exhibits a significantly greater complexity, reflecting the inherent continuity of real-world interactions. This classification is subdivided into three fundamental concepts: Sequential Seeding, which involves the successive activation of nodes over time; Maintenance Seeding, which aims to continually adjust the influential seed set $S_t$ to sustain influence within a rapidly evolving network; and Node Probing, a notably pragmatic scenario wherein the network's topology is initially unknown and is partially exposed by "probing" select nodes to ascertain their connections prior to executing the seeding strategy.
+The Multiple Seeding paradigm is designed for dynamic intervention:
+
+Sequential Seeding involves activating nodes one at a time over the diffusion period. For long diffusion processes, $T$ large, this sequential strategy has been proven to be more effective than single seeding. In fact, it is considered the optimal strategy for maximizing influence on any temporal graph.
+
+Maintenance Seeding, also known as Dynamic Tracking, is essential for highly dynamic networks where the optimal seed set changes over time. The seed set $S_t$ is updated at each time step $t$, typically utilizing an interchange heuristic to ensure a guaranteed approximation ratio.
+
+Node Probing is the most practical strategy when facing unknown topologies. It requires selecting a small subset of nodes to probe to observe their neighborhoods, then using this partial information for IM seeding. This method is highly relevant for large online networks and hard-to-reach populations.
 ------- Slide 9 -------
-To enhance the rigor of IM modeling, several temporal extensions have been proposed for the fundamental diffusion models. The Temporal Independent Cascade (TIC) model expands the traditional IC model by incorporating time-dependent activation probabilities and influence decay functions, thereby explicitly defining temporal constraints on the activation windows. Similarly, the Temporal Linear Threshold (TLT) model introduces temporal variation to the activation thresholds and mandates that influence accumulation and edge weights follow temporal dynamics. These advanced models are critical for accurately representing time delays and the persistence of influence within dynamic networks, ensuring that the methodologies align more closely with empirical observations of real-world diffusion processes.
+We must address the significant Validation Gap in this field. Despite extensive theoretical work, there is a striking lack of empirical validation. The authors note that there are currently no papers that implement IM algorithms on dynamic networks in the field. The closest examples involve sequential seeding on assumed-static networks.
+
+The application to HIV Awareness among homeless youth serves as a powerful illustration of the real-world complexities. The challenges encountered include: Network Uncertainty, where the social network is only partially constructed; Seed Uncertainty, as the target individuals may refuse intervention; Dynamic Revealing, where new network information is collected during the experiment; and the non-trivial task of Quantifying Spread.
 ------- Slide 10 ------
-Regarding the Single Seeding methodologies, the paper clearly articulates the inherent trade-off between algorithmic execution speed and the assurance of theoretical guarantees. The Greedy Algorithm is positioned as the "gold standard" due to its established theoretical near-optimality in the static environment, a characteristic generally presumed to be efficacious in temporal contexts as well, notwithstanding the complexity of the formal proof. Nevertheless, the computational requirement for this algorithm is substantial.
-
-This limitation spurred the creation of Probabilistic Approximation methods, including the works of Aggarwal et al. and Erkol et al., which employ recursive formulations for a node’s activation probability \pi_i(t) to estimate the total influence spread. These methods achieve results that are comparable to the Greedy approach while offering an exponential increase in speed.
-
-Conversely, Node Ranking Heuristics are reserved for utilization in exceptionally large network settings where both the Greedy and Probabilistic methods are infeasible due to time constraints. These heuristics rank nodes based on straightforward, expediently calculated metrics; for example, the Entropy metric proposed by Michalski et al. rewards nodes that exhibit high variability in their neighborhood sets.
-
-A ubiquitous finding across these studies is the clear evidence that disregarding the temporal ordering is significantly detrimental. Researchers have consistently demonstrated that merging time-stamped graph snapshots into a solitary, static graph results in the lowest observed influence spread across various diffusion models, thereby reinforcing the critical necessity of incorporating the temporal dimension.
+The root cause of the theory-practice gap is the Ex Post Assumption. Most theoretical methods unrealistically assume the entire future topology, $G_0, \ldots, G_{T-1}$, is known at the initial time $t=0$. This assumption is largely unrealistic for any real-world deployment. Addressing this is the most critical challenge facing the field.
 ------- Slide 11 ------
-In addition to the algorithmic review, this work allocates attention to essential theoretical analyses concerning the intrinsic properties of the influence function, \sigma(S). This analysis is paramount, as the theoretical guarantee of the Greedy algorithm is contingent upon the influence function satisfying the properties of monotonicity (where the addition of a node never diminishes the spread) and submodularity (where the incremental benefit of adding nodes exhibits diminishing returns).
+These practical limitations translate directly into distinct Research Gaps:
 
-Initially, the concept of Timing Sensitivity is explored. The central question is whether the optimal strategy mandates the simultaneous seeding of all nodes at $t=0$ or favors their sequential activation over time. This determination is entirely dependent upon the chosen diffusion model. For instance, the Transient EIC model, in which an infected node receives only one chance to propagate influence upon the transient appearance of an active link, is classified as timing-sensitive, thereby favoring a sequential seeding approach.
+The Ex Ante Problem: We urgently need algorithms that can function when the future network evolution is unknown. This requires a paradigm shift from ex post knowledge to predictive models.
 
-Subsequently, the paper addresses the theoretical difficulty presented by the SIR model. Researchers have ascertained that the influence function for the SIR model is not strictly submodular when the recovery probability $\mu$ is greater than zero. The mechanism for this violation of the diminishing returns property lies in the recovered state, which can effectively "block" propagation paths. Nonetheless, the empirical evidence demonstrates that when a strong algorithm, such as the Greedy approach, is implemented, this submodularity property is infrequently violated, leading to the designation of the function as effectively submodular for applied purposes.
+Reverse Reachable (RR) Sketches: This approach is state-of-the-art for static IM. However, its extension to temporal networks remains a non-straightforward and important research direction.
+
+The Online Setting: Current methods often require network aggregation, which loses crucial information. We need algorithms for the continuous addition and deletion of nodes and edges.
+
+Model Misspecification: We must better understand the effects of selecting the wrong diffusion model, as standard models may grossly underestimate the spread of more realistic models.
+
+Multiple Seeding under Uncertainty: Specifically, developing methods for sequential seeding when graph snapshots are unknown is a practically relevant open problem.
 ------- Slide 12 ------
+The future of this field lies in integrating advanced machine learning techniques:
+
+Robust Ex Ante Models will leverage machine learning methods, such as link prediction, to accurately forecast network topology and, thereby, improve seeding strategies.
+
+Graph Neural Networks (GNNs), already applied to static IM, present a significant potential for efficient temporal IM solutions through deep learning for network analysis.
+
+Influence Minimization, or the "vaccination" problem, addresses the goal of stopping rumor or disease spread, often involving complex ethical and political decisions.
+
+Finally, we need methods for Quantifying Uncertainty in the optimal seed set. This determines if many seed sets yield comparable spread, which would allow practitioners to assess the criticality of finding the absolute optimum.
 ------- Slide 13 ------
+Before concluding, let's circle back to the theoretical implications. The greedy algorithm fundamentally requires Monotonicity and Submodularity.
+
+The analysis of Timing Sensitivity is key: comparing simultaneous $t=0$ seeding versus sequential activation. The optimal answer is dependent on the diffusion model. For instance, the Transient EIC model is timing-sensitive, favoring sequential seeding because an infected node only has one chance to propagate influence on the transient active link.
+
+While the SIR model is not strictly submodular when $\mu > 0$—as the recovered state can "block" propagation paths—the strong empirical finding is that it is effectively submodular for applied purposes.
 ------- Slide 14 ------
-------- Slide 15 ------
-------- Slide 16 ------
-------- Slide 17 ------
-------- Slide 18 ------
-------- Slide 19 ------
-------- Slide 20 ------
-------- Slide 21 ------

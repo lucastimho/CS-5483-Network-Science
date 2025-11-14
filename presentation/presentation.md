@@ -2,217 +2,155 @@
 marp: true
 theme: default
 paginate: true
+header: '**Influence Maximization on Temporal Networks**'
+footer: '**Lucas Ho** | Network Science | Yanchenko, Murata, and Holme (2024)'
 style: |
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
   section {
-    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+    background: #ffffff;
     color: #2c3e50;
-    padding: 40px 60px 35px 60px;
-    overflow: visible;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 1.15em;
+    line-height: 1.5;
   }
-
   h1 {
     color: #1a237e;
-    border-bottom: 4px solid #3f51b5;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-    font-weight: 700;
-    font-size: 2em;
-    letter-spacing: -0.5px;
+    font-size: 2.2em;
+    border-bottom: 3px solid #3949ab;
+    padding-bottom: 0.3em;
+    margin-bottom: 0.8em;
+    font-weight: 600;
   }
-
   h2 {
     color: #283593;
-    margin-top: 8px;
-    margin-bottom: 10px;
+    font-size: 1.8em;
+    border-left: 4px solid #3949ab;
+    padding-left: 0.5em;
+    margin-top: 0.5em;
+    margin-bottom: 0.8em;
     font-weight: 600;
-    font-size: 1.3em;
-    border-left: 5px solid #5c6bc0;
-    padding-left: 12px;
   }
-
   h3 {
     color: #3949ab;
+    font-size: 1.4em;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
     font-weight: 600;
-    font-size: 1em;
-    margin-top: 6px;
-    margin-bottom: 6px;
   }
-
-  ul, ol {
-    line-height: 1.4;
-    margin: 6px 0;
-  }
-
-  li {
-    margin: 3px 0;
-    padding-left: 5px;
-  }
-
   strong {
     color: #1a237e;
     font-weight: 600;
   }
-
   code {
-    background-color: #e8eaf6;
-    color: #1a237e;
-    padding: 3px 8px;
+    background: #f5f5f5;
+    color: #c7254e;
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .highlight-box {
+    background: #e3f2fd;
+    border: 2px solid #1976d2;
+    border-left: 5px solid #1976d2;
     border-radius: 4px;
-    font-family: 'Consolas', 'Monaco', monospace;
-    font-size: 0.9em;
+    padding: 1em;
+    margin: 0.8em 0;
+    font-size: 1.05em;
   }
-
-  table {
-    border-collapse: collapse;
-    width: 100%;
-    margin: 15px 0;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    border-radius: 8px;
-    overflow: hidden;
-    font-size: 0.95em;
+  .warning-box {
+    background: #fff3e0;
+    border: 2px solid #f57c00;
+    border-left: 5px solid #f57c00;
+    border-radius: 4px;
+    padding: 1em;
+    margin: 0.8em 0;
+    font-size: 1.05em;
   }
-
-  th {
-    background: linear-gradient(135deg, #3f51b5 0%, #5c6bc0 100%);
-    color: white;
-    padding: 12px;
-    text-align: left;
-    font-weight: 600;
+  .info-box {
+    background: #f3e5f5;
+    border: 2px solid #7b1fa2;
+    border-left: 5px solid #7b1fa2;
+    border-radius: 4px;
+    padding: 1em;
+    margin: 0.8em 0;
+    font-size: 1.05em;
   }
-
-  td {
-    padding: 10px 12px;
-    border-bottom: 1px solid #e0e0e0;
+  ul, ol {
+    margin: 0.5em 0;
+    padding-left: 1.5em;
   }
-
-  tr:last-child td {
-    border-bottom: none;
-  }
-
-  tr:nth-child(even) {
-    background-color: #f5f5f5;
-  }
-
-  tr:hover {
-    background-color: #e8eaf6;
-    transition: background-color 0.2s;
-  }
-
-  blockquote {
-    border-left: 4px solid #5c6bc0;
-    padding-left: 20px;
-    margin: 20px 0;
-    color: #424242;
-    font-style: italic;
-  }
-
-  section.title {
-    background: linear-gradient(135deg, #1a237e 0%, #3f51b5 50%, #5c6bc0 100%);
-    color: white;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  section.title h1 {
-    color: white;
-    border: none;
-    font-size: 2.8em;
-    margin-bottom: 30px;
-  }
-
-  section.title p {
-    font-size: 1.3em;
-    opacity: 0.95;
-    margin: 10px 0;
-  }
-
-  section.title strong {
-    color: white;
-    font-size: 1.1em;
+  li {
+    margin: 0.4em 0;
   }
 ---
 
-<!-- _class: title -->
+<!-- _class: lead -->
+<!-- _paginate: false -->
 
 # Influence Maximization on Temporal Networks
-
 ## A Review
 
-**Eric Yanchenko, Tsuyoshi Murata, Petter Holme**
+**Lucas Ho**
 
-_Applied Network Science, 2024_  
-_DOI: 10.1007/s41109-024-00625-3_
-
----
-
-## Title and Citation
-
-<div style="background: #e8eaf6; padding: 15px; border-radius: 10px; margin: 10px 0; font-size: 0.9em; line-height: 1.5;">
-
-**Paper Title:** Influence maximization on temporal networks: a review
-
-**Authors:**
-
-- Eric Yanchenko
-- Tsuyoshi Murata
-- Petter Holme
-
-**Publication:**
-
-- **Journal:** Applied Network Science
-- **Year:** 2024
-- **DOI:** 10.1007/s41109-024-00625-3
-
-**Type:** Review Paper
-
-</div>
+*Based on the review by Yanchenko, Murata, and Holme (2024)*  
+*Applied Network Science*
 
 ---
 
-## Motivation & Problem Statement
+## The Paper
 
-### Research Significance
+<div class="highlight-box">
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 3px 0;">
-
-<div style="background: #fff3e0; padding: 6px; border-radius: 6px; border-left: 3px solid #ff9800; font-size: 0.72em; line-height: 1.2;">
-
-**Temporal dynamics in real-world networks**
-
-Most real-world networks exhibit significant temporal variation
+**Influence maximization on temporal networks: a review**
 
 </div>
 
-<div style="background: #e1f5fe; padding: 6px; border-radius: 6px; border-left: 3px solid #03a9f4; font-size: 0.72em; line-height: 1.2;">
+- Provides a framework for understanding methods to maximize influence spread
+- Addresses networks with constantly changing structure over time
+- Critical for understanding diffusion in dynamic systems
 
-**Temporal ordering effects**
+---
 
-The temporal sequence of interactions substantially impacts information diffusion processes
+## Motivation
+
+<div class="columns">
+
+<div>
+
+### The Core Problem
+
+Most real-world networked systems exhibit **profound temporal variation**:
+
+- Social networks
+- Biological networks
+- Links form and disappear dynamically
+
+<div class="info-box">
+
+**Temporal dynamism is essential** — it greatly impacts diffusion rate and extent.
 
 </div>
 
-<div style="background: #f3e5f5; padding: 6px; border-radius: 6px; border-left: 3px solid #9c27b0; font-size: 0.72em; line-height: 1.2;">
-
-**Limitations of static network models**
-
-Traditional algorithms assume static topologies, failing to capture temporal dynamics
-
 </div>
 
-<div style="background: #e8f5e9; padding: 6px; border-radius: 6px; border-left: 3px solid #4caf50; font-size: 0.72em; line-height: 1.2;">
+<div>
 
-**Practical applications**
+### The Influence Maximization (IM) Problem
 
-<div style="margin-top: 2px; line-height: 1.15;">
-- Viral marketing campaigns
-- Information dissemination
-- Public health interventions
-- Rumor control
+Select a small **seed set** of nodes to maximize influence spread.
+
+<div class="warning-box">
+
+**Three Critical Challenges:**
+
+1. Calculating expected influence spread is **#P-hard**
+2. Selecting optimal seed set is **NP-hard**
+3. Managing dynamic edge sets and diffusion processes
+
 </div>
 
 </div>
@@ -221,253 +159,44 @@ Traditional algorithms assume static topologies, failing to capture temporal dyn
 
 ---
 
-## Motivation & Problem Statement (cont.)
+## Formalization
 
-### Research Challenges
+<div class="columns">
 
-<div style="display: flex; flex-direction: column; gap: 8px; margin: 3px 0 0 0;">
-
-<div style="background: linear-gradient(90deg, #e3f2fd 0%, #ffffff 100%); padding: 9px; border-radius: 8px; border-left: 5px solid #2196f3; font-size: 0.78em; line-height: 1.25;">
-
-**1. Time-dependent connectivity**
-
-Network topology varies temporally as edges appear and disappear over time
-
-</div>
-
-<div style="background: linear-gradient(90deg, #f1f8e9 0%, #ffffff 100%); padding: 9px; border-radius: 8px; border-left: 5px solid #8bc34a; font-size: 0.78em; line-height: 1.25;">
-
-**2. Temporal ordering constraints**
-
-The temporal sequence of interactions fundamentally affects diffusion dynamics
-
-</div>
-
-<div style="background: linear-gradient(90deg, #fff3e0 0%, #ffffff 100%); padding: 9px; border-radius: 8px; border-left: 5px solid #ff9800; font-size: 0.78em; line-height: 1.25;">
-
-**3. Computational complexity**
-
-Temporal network representations introduce additional complexity compared to static models
-
-</div>
-
-<div style="background: linear-gradient(90deg, #fce4ec 0%, #ffffff 100%); padding: 9px; border-radius: 8px; border-left: 5px solid #e91e63; font-size: 0.78em; line-height: 1.25;">
-
-**4. Scalability requirements**
-
-Real-world networks are characterized by large scale and continuous temporal evolution
-
-</div>
-
-</div>
-
----
-
-## Background
-
-### Influence Maximization in Static Networks
-
-<div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 15px 0; border: 2px solid #e0e0e0; font-size: 0.95em;">
-
-**Problem formulation**
-
-Given a network _G_ and budget _k_, select _k_ nodes (seed set) to maximize expected influence spread under a specified diffusion model
-
-**Computational complexity**
-
-Established as **NP-hard** optimization problem
-
-**Algorithmic approaches:**
-
-- Greedy algorithms with Monte Carlo simulation
-- CELF (Cost-Effective Lazy Forward) optimization
-- Heuristic approaches based on centrality measures
-
-</div>
-
----
-
-## Background (cont.)
+<div>
 
 ### Temporal Network Representation
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0;">
+<div class="info-box">
 
-<div style="background: #e8eaf6; padding: 10px; border-radius: 8px; font-size: 0.8em; line-height: 1.35;">
+**G** = (G₀, ..., G_{T-1})
 
-**Formal definition**
-
-Networks where edges are annotated with temporal information (timestamps or time intervals)
-
-**Representation methods:**
-
-- Time-ordered edge lists
-- Time-sliced network snapshots
-- Temporal motif structures
+A sequence of graph snapshots
 
 </div>
 
-<div style="background: #e0f2f1; padding: 10px; border-radius: 8px; font-size: 0.8em; line-height: 1.35;">
+### Diffusion Mechanisms
 
-**Key temporal properties**
+- **IC**: Independent Cascade
+- **LT**: Linear Threshold  
+- **SIR**: Susceptible-Infected-Recovered
 
-- Temporal burstiness patterns
-- Time-respecting paths
-- Temporal reachability sets
-
-</div>
-
-</div>
-
----
-
-## Background (cont.)
-
-### Diffusion Models
-
-<div style="display: flex; flex-direction: column; gap: 12px; margin: 15px 0;">
-
-<div style="background: #fff9c4; padding: 15px; border-radius: 8px; border: 2px solid #fdd835; font-size: 0.95em;">
-
-**1. Independent Cascade (IC) Model**
-
-- Each activated node attempts to activate neighbors with specified probabilities
-- Activation occurs independently for each edge
+**Total influence spread**:  
+σ(S) = expected number of influenced nodes for seed set S
 
 </div>
 
-<div style="background: #c8e6c9; padding: 15px; border-radius: 8px; border: 2px solid #66bb6a; font-size: 0.95em;">
+<div>
 
-**2. Linear Threshold (LT) Model**
+### The Submodularity Challenge
 
-- Nodes activate when cumulative influence from neighbors exceeds a threshold
-- Influence is weighted by edge weights
+<div class="warning-box">
 
-</div>
+- Classic greedy algorithm relies on **submodularity** (diminishing returns)
+- In temporal networks, submodularity is **often violated**
+- SIR model loses submodularity when recovery probability **μ > 0**
+- Raises questions about greedy performance guarantees
 
-<div style="background: #bbdefb; padding: 15px; border-radius: 8px; border: 2px solid #42a5f5; font-size: 0.95em;">
-
-**3. Temporal Extensions**
-
-Incorporate time delays and temporal constraints on activation windows
-
-</div>
-
-</div>
-
----
-
-## Methodology
-
-### Core Methodological Approaches
-
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 15px 0;">
-
-<div style="background: linear-gradient(135deg, #e1bee7 0%, #f3e5f5 100%); padding: 18px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); font-size: 0.95em;">
-
-**1. Snapshot-based Methods**
-
-- Aggregate temporal network into discrete time slices
-- Apply static influence maximization algorithms to each temporal snapshot
-- Aggregate results across temporal snapshots
-
-</div>
-
-<div style="background: linear-gradient(135deg, #90caf9 0%, #e3f2fd 100%); padding: 18px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); font-size: 0.95em;">
-
-**2. Path-based Methods**
-
-- Consider time-respecting paths in the temporal network
-- Compute temporal reachability sets
-- Optimize seed selection based on temporal reachability analysis
-
-</div>
-
-</div>
-
----
-
-## Methodology (cont.)
-
-### Algorithmic Strategies
-
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0;">
-
-<div style="background: #fff3e0; padding: 15px; border-radius: 8px; border-top: 4px solid #ff9800; font-size: 0.95em;">
-
-**Temporal Greedy Algorithms**
-
-- Extend classical greedy algorithms to temporal network settings
-- Incorporate temporal ordering constraints in influence spread computation
-- Employ temporal Monte Carlo simulation techniques
-
-</div>
-
-<div style="background: #e8f5e9; padding: 15px; border-radius: 8px; border-top: 4px solid #4caf50; font-size: 0.95em;">
-
-**Heuristic Approaches**
-
-- Temporal degree centrality measures
-- Temporal betweenness centrality metrics
-- Temporal closeness centrality computations
-- Burst-based temporal metrics
-
-</div>
-
-</div>
-
----
-
-## Methodology (cont.)
-
-### Temporal Diffusion Models
-
-<div style="display: flex; flex-direction: column; gap: 15px; margin: 15px 0;">
-
-<div style="background: linear-gradient(90deg, #e3f2fd 0%, #ffffff 100%); padding: 16px; border-radius: 8px; border-left: 6px solid #2196f3; font-size: 0.95em;">
-
-**Temporal Independent Cascade (TIC)**
-
-- Activation probabilities are time-dependent
-- Influence decay functions incorporate temporal factors
-- Temporal constraints define activation windows
-
-</div>
-
-<div style="background: linear-gradient(90deg, #f1f8e9 0%, #ffffff 100%); padding: 16px; border-radius: 8px; border-left: 6px solid #8bc34a; font-size: 0.95em;">
-
-**Temporal Linear Threshold (TLT)**
-
-- Activation thresholds exhibit temporal variation
-- Influence accumulation follows temporal dynamics
-- Edge weights are time-dependent
-
-</div>
-
-</div>
-
----
-
-## Methodology (cont.)
-
-### Computational Considerations
-
-<div style="background: #fafafa; padding: 18px; border-radius: 10px; margin: 15px 0; border: 1px solid #e0e0e0; font-size: 0.95em;">
-
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-
-<div style="line-height: 1.5;">
-- <strong>Computational complexity</strong>: Exponential time complexity in worst-case scenarios
-
-- <strong>Approximation algorithms</strong>: Achieve (1-1/e) approximation guarantees under submodularity assumptions
-</div>
-
-<div style="line-height: 1.5;">
-- <strong>Sampling techniques</strong>: Employed to reduce computational overhead
-
-- <strong>Scalability</strong>: Development of methods suitable for large-scale network analysis
-
-- <strong>Online algorithms</strong>: Designed for streaming temporal network data
 </div>
 
 </div>
@@ -476,41 +205,32 @@ Incorporate time delays and temporal constraints on activation windows
 
 ---
 
-## Results and Findings
+## Methodological Paradigms
 
-### Key Contributions
+### Two Main Approaches
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0;">
+<div class="columns">
 
-<div style="background: #e8eaf6; padding: 15px; border-radius: 8px; text-align: center; font-size: 0.95em;">
+<div class="highlight-box">
 
-**1. Comprehensive Taxonomy**
+**1. Single Seeding**
 
-Systematic classification of temporal influence maximization approaches
-
-</div>
-
-<div style="background: #e0f2f1; padding: 15px; border-radius: 8px; text-align: center; font-size: 0.95em;">
-
-**2. Comparative Framework**
-
-Structured framework for evaluating different methodological approaches
+- All seed nodes activated at **t=0**
+- Direct extension of static problem
+- Fixed time activation
 
 </div>
 
-<div style="background: #fff3e0; padding: 15px; border-radius: 8px; text-align: center; font-size: 0.95em;">
+<div class="info-box">
 
-**3. Performance Analysis**
+**2. Multiple Seeding**
 
-Empirical evaluation across diverse network types and characteristics
-
-</div>
-
-<div style="background: #fce4ec; padding: 15px; border-radius: 8px; text-align: center; font-size: 0.95em;">
-
-**4. Research Gap Identification**
-
-Systematic identification of limitations and gaps in current research
+- Nodes activated at different time points
+- Seed set updated as network evolves
+- Includes:
+  - Sequential seeding
+  - Maintenance seeding
+  - Node probing
 
 </div>
 
@@ -518,99 +238,51 @@ Systematic identification of limitations and gaps in current research
 
 ---
 
-## Results and Findings (cont.)
+## Single Seeding Strategies
 
-### Empirical Findings
+### Three Strategic Approaches
 
-<div style="display: flex; flex-direction: column; gap: 12px; margin: 15px 0;">
+<div class="columns">
 
-<div style="background: linear-gradient(90deg, #c8e6c9 0%, #ffffff 100%); padding: 14px; border-radius: 8px; border-left: 5px solid #4caf50; font-size: 0.95em;">
+<div>
 
-**Temporal methods demonstrate superior performance**
+**1. Greedy Algorithm**
 
-Incorporating temporal dynamics yields improved influence spread compared to static approaches
+<div class="highlight-box">
 
-</div>
+**Gold Standard**
 
-<div style="background: linear-gradient(90deg, #bbdefb 0%, #ffffff 100%); padding: 14px; border-radius: 8px; border-left: 5px solid #2196f3; font-size: 0.95em;">
-
-**Path-based approaches**
-
-Exhibit higher accuracy at the cost of increased computational complexity
+- Computationally intensive
+- Monte Carlo simulations
+- Calculates marginal gain
 
 </div>
 
-<div style="background: linear-gradient(90deg, #fff9c4 0%, #ffffff 100%); padding: 14px; border-radius: 8px; border-left: 5px solid #fbc02d; font-size: 0.95em;">
+**2. Probability-based Approximation**
 
-**Snapshot methods**
+<div class="info-box">
 
-Provide favorable trade-offs between accuracy and computational efficiency
-
-</div>
-
-<div style="background: linear-gradient(90deg, #f8bbd0 0%, #ffffff 100%); padding: 14px; border-radius: 8px; border-left: 5px solid #e91e63; font-size: 0.95em;">
-
-**Network-dependent performance**
-
-Method performance exhibits significant variation across different network types and characteristics
+- Efficiently estimates σ(S)
+- Calculates πᵢ(t) activation probability
+- **2 orders of magnitude faster**
+- Preferred for practitioners
 
 </div>
 
 </div>
 
----
+<div>
 
-## Results and Findings (cont.)
+**3. Node Ranking Heuristics**
 
-### Performance Trade-offs
+<div class="warning-box">
 
-<div style="margin: 15px 0;">
-
-| Approach           | Accuracy   | Efficiency | Scalability |
-| ------------------ | ---------- | ---------- | ----------- |
-| **Exact Temporal** | High       | Low        | Poor        |
-| **Snapshot-based** | Medium     | Medium     | Good        |
-| **Heuristic**      | Low-Medium | High       | Excellent   |
+- Fastest approach
+- Dynamic centrality or entropy
+- No theoretical guarantees
+- Can suffer from overlap
 
 </div>
-
----
-
-## Results and Findings (cont.)
-
-### Key Insights
-
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0;">
-
-<div style="background: #e1f5fe; padding: 14px; border-radius: 8px; font-size: 0.95em;">
-
-**1. Temporal ordering significance**
-
-Early activation timing can produce cascading effects in influence propagation
-
-</div>
-
-<div style="background: #f3e5f5; padding: 14px; border-radius: 8px; font-size: 0.95em;">
-
-**2. Network evolution considerations**
-
-Methodological approaches must account for temporal topology changes
-
-</div>
-
-<div style="background: #fff3e0; padding: 14px; border-radius: 8px; font-size: 0.95em;">
-
-**3. Context-dependent performance**
-
-Optimal method selection depends on specific network characteristics
-
-</div>
-
-<div style="background: #e8f5e9; padding: 14px; border-radius: 8px; font-size: 0.95em;">
-
-**4. Empirical validation requirements**
-
-Additional empirical studies are needed to validate theoretical findings
 
 </div>
 
@@ -618,41 +290,66 @@ Additional empirical studies are needed to validate theoretical findings
 
 ---
 
-## Critical Reflection
+## Single Seeding: Key Finding
 
-### Strengths
+<div class="highlight-box" style="font-size: 1.2em; padding: 1.5em;">
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 15px 0;">
-
-<div style="background: #c8e6c9; padding: 14px; border-radius: 8px; border-top: 4px solid #4caf50; font-size: 0.95em;">
-
-**Comprehensive coverage**
-
-Systematic review encompassing a wide range of methodological approaches
+Greedy loses theoretical guarantee but is **empirically effectively submodular** — yields results within **97% of optimal** on real-world networks
 
 </div>
 
-<div style="background: #bbdefb; padding: 14px; border-radius: 8px; border-top: 4px solid #2196f3; font-size: 0.95em;">
+---
 
-**Clear taxonomic organization**
+## Multiple Seeding Strategies
 
-Well-structured classification framework for existing methods
+<div class="columns">
+
+<div>
+
+**1. Sequential Seeding**
+
+<div class="highlight-box">
+
+- Activate nodes one at a time
+- For long processes (T large): **sequential > single seeding**
+- **Optimal strategy** for any temporal graph
 
 </div>
 
-<div style="background: #fff9c4; padding: 14px; border-radius: 8px; border-top: 4px solid #fbc02d; font-size: 0.95em;">
+**2. Maintenance Seeding**  
+*(Dynamic Tracking)*
 
-**Practical relevance**
+<div class="info-box">
 
-Addresses real-world application domains and use cases
+- Essential for highly dynamic networks
+- Seed set **Sₜ** updated at each time step **t**
+- Uses interchange heuristic
+- Guaranteed approximation ratio
 
 </div>
 
-<div style="background: #f8bbd0; padding: 14px; border-radius: 8px; border-top: 4px solid #e91e63; font-size: 0.95em;">
+</div>
 
-**Current research integration**
+<div>
 
-Incorporates recent developments and state-of-the-art methods
+**3. Node Probing**
+
+<div class="warning-box">
+
+- Most practical for unknown topologies
+- Select subset to probe
+- Observe neighborhoods
+- Use partial information for IM seeding
+
+</div>
+
+<div class="info-box">
+
+**Applications:**
+- Large online networks
+- Hard-to-reach populations
+
+</div>
 
 </div>
 
@@ -660,41 +357,99 @@ Incorporates recent developments and state-of-the-art methods
 
 ---
 
-## Critical Reflection (cont.)
+## Practical Utility & Challenges
 
-### Limitations
+<div class="warning-box">
 
-<div style="display: flex; flex-direction: column; gap: 12px; margin: 15px 0;">
+### The Validation Gap
 
-<div style="background: #ffebee; padding: 14px; border-radius: 8px; border-left: 5px solid #f44336; font-size: 0.95em;">
+**Striking lack of empirical validation**
 
-**Limited empirical validation**
-
-Insufficient real-world case studies and empirical evaluations
-
-</div>
-
-<div style="background: #fff3e0; padding: 14px; border-radius: 8px; border-left: 5px solid #ff9800; font-size: 0.95em;">
-
-**Scalability constraints**
-
-Many existing methods exhibit limited scalability to very large network instances
+- No papers implement IM algorithms on dynamic networks in the field
+- Closest examples: sequential seeding on assumed-static networks
 
 </div>
 
-<div style="background: #fce4ec; padding: 14px; border-radius: 8px; border-left: 5px solid #e91e63; font-size: 0.95em;">
+### Real-World Application: HIV Awareness
 
-**Parameter sensitivity**
+<div class="info-box">
 
-Method performance demonstrates significant dependence on parameter configuration
+**Four Major Challenges:**
+
+1. **Network Uncertainty**: Social network partially constructed
+2. **Seed Uncertainty**: Youth may refuse training (probabilistic activation)
+3. **Dynamic Revealing**: New network information collected during experiment
+4. **Quantifying Spread**: Highly non-trivial measurement
 
 </div>
 
-<div style="background: #e1bee7; padding: 14px; border-radius: 8px; border-left: 5px solid #9c27b0; font-size: 0.95em;">
+---
 
-**Residual static assumptions**
+## The Ex Post Assumption Problem
 
-Some approaches retain assumptions from static network models
+<div class="warning-box">
+
+Most theoretical methods assume entire future topology **G₀, ..., G_{T-1}** is **known at t=0** — largely **unrealistic** for real-world applications
+
+</div>
+
+---
+
+## Research Gaps
+
+<div class="columns">
+
+<div>
+
+**1. The Ex Ante Problem**
+
+<div class="warning-box">
+
+- Algorithms for unknown future network evolution
+- Move from ex post to predictive models
+
+</div>
+
+**2. Reverse Reachable (RR) Sketches**
+
+<div class="info-box">
+
+- State-of-the-art for static IM
+- Extension to temporal networks not straightforward
+- Important research direction
+
+</div>
+
+**3. The Online Setting**
+
+<div class="warning-box">
+
+- Most methods require network aggregation (loses information)
+- Need algorithms for continuous node/edge addition/deletion
+
+</div>
+
+</div>
+
+<div>
+
+**4. Model Misspecification**
+
+<div class="warning-box">
+
+- Effects of wrong diffusion model selection
+- Standard models may grossly underestimate realistic spread
+
+</div>
+
+**5. Multiple Seeding under Uncertainty**
+
+<div class="info-box">
+
+- Sequential seeding with unknown graph snapshots
+- Practically relevant open problem
+
+</div>
 
 </div>
 
@@ -702,86 +457,55 @@ Some approaches retain assumptions from static network models
 
 ---
 
-## Critical Reflection (cont.)
+## Future Directions
 
-### Research Gaps
+<div class="columns">
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0;">
+<div>
 
-<div style="background: #e8eaf6; padding: 12px; border-radius: 8px; font-size: 0.85em; line-height: 1.4;">
+**1. Robust Ex Ante Models**
 
-**1. Theoretical analysis**
+<div class="highlight-box">
 
-Additional approximation ratio analyses and theoretical guarantees are required
-
-</div>
-
-<div style="background: #e0f2f1; padding: 12px; border-radius: 8px; font-size: 0.85em; line-height: 1.4;">
-
-**2. Dynamic seed selection**
-
-Current methods predominantly select seed sets at a single temporal point
+- Machine learning (link prediction)
+- Forecast network topology
+- Improve seeding strategies
 
 </div>
 
-<div style="background: #fff3e0; padding: 12px; border-radius: 8px; font-size: 0.85em; line-height: 1.4;">
+**2. Graph Neural Networks (GNNs)**
 
-**3. Multi-objective optimization**
+<div class="info-box">
 
-Need for frameworks balancing influence maximization, cost constraints, and temporal considerations
-
-</div>
-
-<div style="background: #fce4ec; padding: 12px; border-radius: 8px; font-size: 0.85em; line-height: 1.4;">
-
-**4. Uncertainty handling**
-
-Methods must account for incomplete or uncertain temporal network data
+- Recently applied to static IM
+- Potential for efficient temporal IM solutions
+- Deep learning for network analysis
 
 </div>
 
 </div>
 
----
+<div>
 
-## Critical Reflection (cont.)
+**3. Influence Minimization**
 
-### Future Research Directions
+<div class="warning-box">
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 5px 0;">
-
-<div style="background: linear-gradient(135deg, #c8e6c9 0%, #e8f5e9 100%); padding: 8px; border-radius: 8px; font-size: 0.8em; line-height: 1.25;">
-<strong>Adaptive algorithms</strong>
-
-Development of methods that learn and adapt to network dynamics
+- "Vaccination" problem
+- Stopping rumor/disease spread
+- Complex ethical and political decisions
 
 </div>
 
-<div style="background: linear-gradient(135deg, #bbdefb 0%, #e3f2fd 100%); padding: 8px; border-radius: 8px; font-size: 0.8em; line-height: 1.25;">
-<strong>Streaming algorithms</strong>
+**4. Quantifying Uncertainty**
 
-Real-time influence maximization for continuously evolving networks
+<div class="info-box">
 
-</div>
-
-<div style="background: linear-gradient(135deg, #fff9c4 0%, #fffde7 100%); padding: 8px; border-radius: 8px; font-size: 0.8em; line-height: 1.25;">
-<strong>Multi-layer temporal networks</strong>
-
-Extension of methods to multiplex and multi-layer temporal network structures
+- Measures for uncertainty of optimal seed sets
+- Determine if many seed sets yield comparable spread
+- Assess criticality of absolute optimum
 
 </div>
-
-<div style="background: linear-gradient(135deg, #f8bbd0 0%, #fce4ec 100%); padding: 8px; border-radius: 8px; font-size: 0.8em; line-height: 1.25;">
-<strong>Fairness considerations</strong>
-
-Integration of fairness constraints to ensure diverse seed selection
-
-</div>
-
-<div style="background: linear-gradient(135deg, #e1bee7 0%, #f3e5f5 100%); padding: 8px; border-radius: 8px; grid-column: 1 / -1; font-size: 0.8em; line-height: 1.25;">
-<strong>Privacy-preserving methods</strong>
-
-Development of methods suitable for sensitive network data
 
 </div>
 
@@ -789,66 +513,57 @@ Development of methods suitable for sensitive network data
 
 ---
 
-## Critical Reflection (cont.)
+## Theoretical Analysis
 
-### Recommended Future Work
+<div class="columns">
 
-<div style="display: flex; flex-direction: column; gap: 8px; margin: 8px 0;">
+<div>
 
-<div style="background: #e8eaf6; padding: 10px; border-radius: 8px; border-left: 5px solid #3f51b5; font-size: 0.85em; line-height: 1.4;">
-<strong>1. Benchmark datasets</strong>
+### Influence Function Properties
 
-Development of standardized temporal network datasets for comparative evaluation
+<div class="highlight-box">
 
-</div>
+Greedy algorithm requires:
 
-<div style="background: #e0f2f1; padding: 10px; border-radius: 8px; border-left: 5px solid #009688; font-size: 0.85em; line-height: 1.4;">
-<strong>2. Unified framework</strong>
-
-Construction of a general theoretical framework for temporal influence maximization
+- **Monotonicity**: Addition of node never diminishes spread
+- **Submodularity**: Diminishing returns for adding nodes
 
 </div>
 
-<div style="background: #fff3e0; padding: 10px; border-radius: 8px; border-left: 5px solid #ff9800; font-size: 0.85em; line-height: 1.4;">
-<strong>3. Theoretical analysis</strong>
+### Timing Sensitivity
 
-Advancement of complexity analysis and approximation ratio results
+<div class="info-box">
 
-</div>
+**Key Question**:  
+Simultaneous seeding at **t=0** vs. sequential activation?
 
-<div style="background: #fce4ec; padding: 10px; border-radius: 8px; border-left: 5px solid #e91e63; font-size: 0.85em; line-height: 1.4;">
-<strong>4. Empirical validation</strong>
+**Answer depends on diffusion model:**
 
-Additional case studies across diverse application domains
-
-</div>
-
-<div style="background: #e1bee7; padding: 10px; border-radius: 8px; border-left: 5px solid #9c27b0; font-size: 0.85em; line-height: 1.4;">
-<strong>5. Open-source implementations</strong>
-
-Development of accessible software tools for practitioners
+- **Transient EIC model**: Timing-sensitive — favors sequential seeding
+- One chance to propagate on transient active link
 
 </div>
 
 </div>
 
----
+<div>
 
-## Summary
+### SIR Model Complexity
 
-<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 12px; margin: 15px 0; box-shadow: 0 8px 16px rgba(0,0,0,0.2);">
+<div class="warning-box">
 
-<div style="font-size: 1em; line-height: 1.7;">
+- Influence function **not strictly submodular** when **μ > 0**
+- Recovered state can "block" propagation paths
 
-- Temporal network models provide more accurate representations of real-world network dynamics
+</div>
 
-- Temporal influence maximization methods demonstrate improved accuracy compared to static approaches
+<div class="highlight-box">
 
-- Fundamental trade-offs exist between solution accuracy and computational efficiency
+**Empirical Finding**
 
-- This represents an active research area with numerous open research questions
+Submodularity rarely violated — **effectively submodular** for applied purposes
 
-- Applications span multiple domains including social networks, epidemiology, and information systems
+</div>
 
 </div>
 
@@ -856,10 +571,38 @@ Development of accessible software tools for practitioners
 
 ---
 
-## References
+<!-- _class: lead -->
+<!-- _paginate: false -->
 
-<div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 15px 0; border-left: 6px solid #3f51b5; font-size: 0.95em;">
+## Conclusion
 
-Yanchenko, E., Murata, T., & Holme, P. (2024). Influence maximization on temporal networks: a review. _Applied Network Science_. https://doi.org/10.1007/s41109-024-00625-3
+### Key Takeaways
+
+<div class="columns">
+
+<div>
+
+- Temporal networks require specialized IM approaches
+- Single vs. multiple seeding trade-offs
+- Theory-practice gap needs addressing
 
 </div>
+
+<div>
+
+- Ex ante algorithms critical for real-world applications
+- Empirical validation urgently needed
+- Future: GNNs and ML-based approaches
+
+</div>
+
+</div>
+
+---
+
+<div style="text-align: center; padding-top: 2em;">
+
+# Thank You
+
+</div>
+
