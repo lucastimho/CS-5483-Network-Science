@@ -2,607 +2,334 @@
 marp: true
 theme: default
 paginate: true
-header: '**Influence Maximization on Temporal Networks**'
-footer: '**Lucas Ho** | Network Science | Yanchenko, Murata, and Holme (2024)'
+header: 'Influence Maximization on Temporal Networks'
+footer: 'Lucas Ho'
 style: |
   section {
-    background: #ffffff;
-    color: #2c3e50;
-    font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: 1.15em;
-    line-height: 1.5;
+    font-size: 24px;
   }
   h1 {
-    color: #1a237e;
-    font-size: 2.2em;
-    border-bottom: 3px solid #3949ab;
-    padding-bottom: 0.3em;
-    margin-bottom: 0.8em;
-    font-weight: 600;
+    color: #2c3e50;
   }
   h2 {
-    color: #283593;
-    font-size: 1.8em;
-    border-left: 4px solid #3949ab;
-    padding-left: 0.5em;
-    margin-top: 0.5em;
-    margin-bottom: 0.8em;
-    font-weight: 600;
-  }
-  h3 {
-    color: #3949ab;
-    font-size: 1.4em;
-    margin-top: 0.5em;
-    margin-bottom: 0.5em;
-    font-weight: 600;
-  }
-  strong {
-    color: #1a237e;
-    font-weight: 600;
+    color: #34495e;
   }
   code {
-    background: #f5f5f5;
-    color: #c7254e;
-    padding: 0.2em 0.4em;
+    background-color: #f4f4f4;
+    padding: 2px 6px;
     border-radius: 3px;
-    font-family: 'Courier New', monospace;
-  }
-  .columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-  .highlight-box {
-    background: #e3f2fd;
-    border: 2px solid #1976d2;
-    border-left: 5px solid #1976d2;
-    border-radius: 4px;
-    padding: 1em;
-    margin: 0.8em 0;
-    font-size: 1.05em;
-  }
-  .warning-box {
-    background: #fff3e0;
-    border: 2px solid #f57c00;
-    border-left: 5px solid #f57c00;
-    border-radius: 4px;
-    padding: 1em;
-    margin: 0.8em 0;
-    font-size: 1.05em;
-  }
-  .info-box {
-    background: #f3e5f5;
-    border: 2px solid #7b1fa2;
-    border-left: 5px solid #7b1fa2;
-    border-radius: 4px;
-    padding: 1em;
-    margin: 0.8em 0;
-    font-size: 1.05em;
-  }
-  ul, ol {
-    margin: 0.5em 0;
-    padding-left: 1.5em;
-  }
-  li {
-    margin: 0.4em 0;
   }
 ---
 
 <!-- _class: lead -->
-<!-- _paginate: false -->
-
 # Influence Maximization on Temporal Networks
 ## A Review
 
-**Lucas Ho**
-
-*Based on the review by Yanchenko, Murata, and Holme (2024)*  
-*Applied Network Science*
+**Yanchenko, Murata, and Holme**
 
 ---
 
-## The Paper
+# Introduction
 
-<div class="highlight-box">
+## The Fundamental Problem
 
-**Influence maximization on temporal networks: a review**
+**Influence Maximization (IM):** How do we select a minimal set of nodes—a **seed set**—to achieve the maximal diffusion of information, product, or disease across a network?
 
-</div>
+## The Core Challenge
 
-- Provides a framework for understanding methods to maximize influence spread
-- Addresses networks with constantly changing structure over time
-- Critical for understanding diffusion in dynamic systems
+Networks are **not static**—they are inherently **temporal**. Links appear and dissipate over time.
 
----
+## Today's Focus
 
-## Motivation
+- Challenges and algorithmic resolutions for IM in temporal networks
+- Two main paradigms
+- Mathematical proofs and critical assessment
+- Real-world deployment failure points
 
-<div class="columns">
-
-<div>
-
-### The Core Problem
-
-Most real-world networked systems exhibit **profound temporal variation**:
-
-- Social networks
-- Biological networks
-- Links form and disappear dynamically
-
-<div class="info-box">
-
-**Temporal dynamism is essential** — it greatly impacts diffusion rate and extent.
-
-</div>
-
-</div>
-
-<div>
-
-### The Influence Maximization (IM) Problem
-
-Select a small **seed set** of nodes to maximize influence spread.
-
-<div class="warning-box">
-
-**Three Critical Challenges:**
-
-1. Calculating expected influence spread is **#P-hard**
-2. Selecting optimal seed set is **NP-hard**
-3. Managing dynamic edge sets and diffusion processes
-
-</div>
-
-</div>
-
-</div>
+<!-- Speaker Notes: Begin with a greeting and introduction. Speak clearly and confidently about the problem. Target: 1 minute 30 seconds -->
 
 ---
 
-## Formalization
+# Influence Maximization: Problem Formulation
+## Complexity and Models
 
-<div class="columns">
+## Formal Definition
 
-<div>
+We seek the optimal set $\mathbf{S^*}$ that maximizes expected influence $\sigma(\mathbf{S})$.
 
-### Temporal Network Representation
+## Computational Complexity
 
-<div class="info-box">
+1. **NP-hard:** Finding globally optimal seed set $\mathbf{S^*}$
+2. **#P-hard:** Calculating expected influence spread $\sigma(\mathbf{S})$ for many models
 
-**G** = (G₀, ..., G_{T-1})
+## Core Diffusion Mechanisms
 
-A sequence of graph snapshots
+- **Independent Cascade (IC):** Probabilistic, single activation opportunity
+- **Susceptible-Infected-Recovered (SIR):** Epidemiological framework with recovery ($\mu > 0$)
+- **Linear Threshold (LT):** Accumulation model with personal thresholds
 
-</div>
-
-### Diffusion Mechanisms
-
-- **IC**: Independent Cascade
-- **LT**: Linear Threshold  
-- **SIR**: Susceptible-Infected-Recovered
-
-**Total influence spread**:  
-σ(S) = expected number of influenced nodes for seed set S
-
-</div>
-
-<div>
-
-### The Submodularity Challenge
-
-<div class="warning-box">
-
-- Classic greedy algorithm relies on **submodularity** (diminishing returns)
-- In temporal networks, submodularity is **often violated**
-- SIR model loses submodularity when recovery probability **μ > 0**
-- Raises questions about greedy performance guarantees
-
-</div>
-
-</div>
-
-</div>
+<!-- Speaker Notes: Define the IM function and immediately state the complexity class challenges. Target: 2 minutes 00 seconds -->
 
 ---
 
-## Methodological Paradigms
+# Static Networks: Submodularity and Greedy Guarantees
 
-### Two Main Approaches
+## Key Properties
 
-<div class="columns">
+The bedrock of static IM relies on:
+- **Monotonicity**
+- **Submodularity** (Principle of Diminishing Returns)
 
-<div class="highlight-box">
+## Submodularity
 
-**1. Single Seeding**
+The marginal gain from adding vertex $v$ to seed set $\mathbf{S}$ **decreases** as $\mathbf{S}$ grows larger.
 
-- All seed nodes activated at **t=0**
-- Direct extension of static problem
-- Fixed time activation
-
-</div>
-
-<div class="info-box">
-
-**2. Multiple Seeding**
-
-- Nodes activated at different time points
-- Seed set updated as network evolves
-- Includes:
-  - Sequential seeding
-  - Maintenance seeding
-  - Node probing
-
-</div>
-
-</div>
+<!-- Speaker Notes: Define submodularity using the simple concept of diminishing returns. Target: 1 minute 30 seconds -->
 
 ---
 
-## Single Seeding Strategies
+# The Greedy Algorithm Guarantee
 
-### Three Strategic Approaches
+## Submodularity Enables Greedy Optimization
 
-<div class="columns">
+Submodularity grants us an incredible tool: the **Greedy Algorithm**. By consistently choosing the vertex that offers the maximal marginal gain in the current step, we are given a powerful mathematical guarantee:
 
-<div>
+$$\sigma(S_{greedy}) \ge \left(1 - \frac{1}{e}\right) \cdot \sigma(S_{opt}) \approx 63.2\% \text{ of the global optimum}$$
 
-**1. Greedy Algorithm**
+## Core Implication
 
-<div class="highlight-box">
+This computationally efficient approach assures a result **proximate to the theoretically intractable optimum**.
 
-**Gold Standard**
-
-- Computationally intensive
-- Monte Carlo simulations
-- Calculates marginal gain
-
-</div>
-
-**2. Probability-based Approximation**
-
-<div class="info-box">
-
-- Efficiently estimates σ(S)
-- Calculates πᵢ(t) activation probability
-- **2 orders of magnitude faster**
-- Preferred for practitioners
-
-</div>
-
-</div>
-
-<div>
-
-**3. Node Ranking Heuristics**
-
-<div class="warning-box">
-
-- Fastest approach
-- Dynamic centrality or entropy
-- No theoretical guarantees
-- Can suffer from overlap
-
-</div>
-
-</div>
-
-</div>
+<!-- Speaker Notes: Present the formula and explain the guarantee. This is the mathematical core. Target: 1 minute 00 seconds -->
 
 ---
 
-## Single Seeding: Key Finding
+# Temporal Networks: Submodularity Breakdown
 
-<div class="highlight-box" style="font-size: 1.2em; padding: 1.5em;">
+## The Temporal Dimension
 
-Greedy loses theoretical guarantee but is **empirically effectively submodular** — yields results within **97% of optimal** on real-world networks
+Network sequence: $G = (G_0, G_1, \dots, G_{T-1})$
 
-</div>
+**The theoretical elegance breaks down.**
 
----
+## Critical Finding
 
-## Multiple Seeding Strategies
+The mathematical guarantee is **forfeited** when applying the SIR model to temporal graphs with recovery ($\mu > 0$).
 
-<div class="columns">
+## Practical Consequence
 
-<div>
+We cannot rely on deterministic proof. We must use **empirical validation** for reliability.
 
-**1. Sequential Seeding**
-
-<div class="highlight-box">
-
-- Activate nodes one at a time
-- For long processes (T large): **sequential > single seeding**
-- **Optimal strategy** for any temporal graph
-
-</div>
-
-**2. Maintenance Seeding**  
-*(Dynamic Tracking)*
-
-<div class="info-box">
-
-- Essential for highly dynamic networks
-- Seed set **Sₜ** updated at each time step **t**
-- Uses interchange heuristic
-- Guaranteed approximation ratio
-
-</div>
-
-</div>
-
-<div>
-
-**3. Node Probing**
-
-<div class="warning-box">
-
-- Most practical for unknown topologies
-- Select subset to probe
-- Observe neighborhoods
-- Use partial information for IM seeding
-
-</div>
-
-<div class="info-box">
-
-**Applications:**
-- Large online networks
-- Hard-to-reach populations
-
-</div>
-
-</div>
-
-</div>
+<!-- Speaker Notes: Explain why the previous proof fails. The key word is 'forfeited'—the guarantee is lost. Target: 1 minute 00 seconds -->
 
 ---
 
-## Practical Utility & Challenges
+# Mechanism of Failure in Temporal Networks
 
-<div class="warning-box">
+## Why Submodularity Breaks Down
 
-### The Validation Gap
+- Recovered nodes (state R) function as **irreversible path obstructions**
+- Timing conflicts can cause crucial blockers to recover prematurely
+- Marginal gain becomes unpredictable, violating diminishing returns
 
-**Striking lack of empirical validation**
-
-- No papers implement IM algorithms on dynamic networks in the field
-- Closest examples: sequential seeding on assumed-static networks
-
-</div>
-
-### Real-World Application: HIV Awareness
-
-<div class="info-box">
-
-**Four Major Challenges:**
-
-1. **Network Uncertainty**: Social network partially constructed
-2. **Seed Uncertainty**: Youth may refuse training (probabilistic activation)
-3. **Dynamic Revealing**: New network information collected during experiment
-4. **Quantifying Spread**: Highly non-trivial measurement
-
-</div>
+<!-- Speaker Notes: Explain the mechanism of failure in detail. Target: 1 minute 00 seconds -->
 
 ---
 
-## The Ex Post Assumption Problem
+# Single Seeding: Baseline and Approximation Methods
 
-<div class="warning-box">
+## Paradigm 1: Single Seeding
 
-Most theoretical methods assume entire future topology **G₀, ..., G_{T-1}** is **known at t=0** — largely **unrealistic** for real-world applications
+All $k$ seed nodes are activated at $t=0$.
 
-</div>
+## Monte Carlo Greedy Baseline
 
----
+- **Most accurate procedure**
+- Multiple MC simulations across entire temporal sequence
+- Complexity: $O(nmkR)$
+- **Computationally prohibitive** for large networks
 
-## Research Gaps
-
-<div class="columns">
-
-<div>
-
-**1. The Ex Ante Problem**
-
-<div class="warning-box">
-
-- Algorithms for unknown future network evolution
-- Move from ex post to predictive models
-
-</div>
-
-**2. Reverse Reachable (RR) Sketches**
-
-<div class="info-box">
-
-- State-of-the-art for static IM
-- Extension to temporal networks not straightforward
-- Important research direction
-
-</div>
-
-**3. The Online Setting**
-
-<div class="warning-box">
-
-- Most methods require network aggregation (loses information)
-- Need algorithms for continuous node/edge addition/deletion
-
-</div>
-
-</div>
-
-<div>
-
-**4. Model Misspecification**
-
-<div class="warning-box">
-
-- Effects of wrong diffusion model selection
-- Standard models may grossly underestimate realistic spread
-
-</div>
-
-**5. Multiple Seeding under Uncertainty**
-
-<div class="info-box">
-
-- Sequential seeding with unknown graph snapshots
-- Practically relevant open problem
-
-</div>
-
-</div>
-
-</div>
+<!-- Speaker Notes: Introduce the first paradigm: choosing all seeds at once. Discuss the Monte Carlo baseline method. Target: 1 minute 00 seconds -->
 
 ---
 
-## Future Directions
+# Single Seeding: Probability-based Approximation
 
-<div class="columns">
+## Efficient Alternative to Monte Carlo
 
-<div>
+- Avoids full MC simulation
+- Uses dynamic recurrence relation for activation probability $\pi_i(t)$
+- Based on temporal neighbors from previous step
+- Complexity: $O(nmk)$
+- **Near-optimal performance** at much greater speed
 
-**1. Robust Ex Ante Models**
-
-<div class="highlight-box">
-
-- Machine learning (link prediction)
-- Forecast network topology
-- Improve seeding strategies
-
-</div>
-
-**2. Graph Neural Networks (GNNs)**
-
-<div class="info-box">
-
-- Recently applied to static IM
-- Potential for efficient temporal IM solutions
-- Deep learning for network analysis
-
-</div>
-
-</div>
-
-<div>
-
-**3. Influence Minimization**
-
-<div class="warning-box">
-
-- "Vaccination" problem
-- Stopping rumor/disease spread
-- Complex ethical and political decisions
-
-</div>
-
-**4. Quantifying Uncertainty**
-
-<div class="info-box">
-
-- Measures for uncertainty of optimal seed sets
-- Determine if many seed sets yield comparable spread
-- Assess criticality of absolute optimum
-
-</div>
-
-</div>
-
-</div>
+<!-- Speaker Notes: Contrast with the Monte Carlo method and explain the approximation approach. Target: 1 minute 00 seconds -->
 
 ---
 
-## Theoretical Analysis
+# Single Seeding: Reverse Reachable Sketches
 
-<div class="columns">
+## Scalability for Massive Graphs
 
-<div>
+**Designed for massive graph structures**
 
-### Influence Function Properties
+- Re-casts IM as a **Maximum Coverage problem**
+- Simulates influence **backward** from random target node
+- Near-linear time complexity in static context
+- **Temporal Challenge:** Backward traversal must preserve chronological ordering
 
-<div class="highlight-box">
-
-Greedy algorithm requires:
-
-- **Monotonicity**: Addition of node never diminishes spread
-- **Submodularity**: Diminishing returns for adding nodes
-
-</div>
-
-### Timing Sensitivity
-
-<div class="info-box">
-
-**Key Question**:  
-Simultaneous seeding at **t=0** vs. sequential activation?
-
-**Answer depends on diffusion model:**
-
-- **Transient EIC model**: Timing-sensitive — favors sequential seeding
-- One chance to propagate on transient active link
-
-</div>
-
-</div>
-
-<div>
-
-### SIR Model Complexity
-
-<div class="warning-box">
-
-- Influence function **not strictly submodular** when **μ > 0**
-- Recovered state can "block" propagation paths
-
-</div>
-
-<div class="highlight-box">
-
-**Empirical Finding**
-
-Submodularity rarely violated — **effectively submodular** for applied purposes
-
-</div>
-
-</div>
-
-</div>
+<!-- Speaker Notes: Discuss the RR Sketches method for scalability. Target: 1 minute 30 seconds -->
 
 ---
 
-<!-- _class: lead -->
-<!-- _paginate: false -->
+# Single Seeding: Node Ranking Heuristics
 
-## Conclusion
+## Maximum Speed Approach
 
-### Key Takeaways
+**Bypasses influence calculation entirely**
 
-<div class="columns">
+- Selects top $k$ vertices based on dynamic centrality metric
+- **"Forgetting" Mechanisms:** Decay functions diminish weighting of older snapshots
+- Complexity: $O(m)$
+- **No theoretical performance guarantees**
 
-<div>
-
-- Temporal networks require specialized IM approaches
-- Single vs. multiple seeding trade-offs
-- Theory-practice gap needs addressing
-
-</div>
-
-<div>
-
-- Ex ante algorithms critical for real-world applications
-- Empirical validation urgently needed
-- Future: GNNs and ML-based approaches
-
-</div>
-
-</div>
+<!-- Speaker Notes: Discuss the fastest heuristic methods. Target: 1 minute 00 seconds -->
 
 ---
 
-<div style="text-align: center; padding-top: 2em;">
+# Multiple Seeding: Sequential Strategies
 
-# Thank You
+## Paradigm 2: Multiple Seeding
 
-</div>
+Strategy evolves across time steps.
+
+## Sequential Seeding
+
+- Focuses on **optimal timing** for a fixed set of seeds
+- Staggered, sequential activation allows dissipation of prior influence
+- Often optimal for exploiting dynamic linkages
+
+<!-- Speaker Notes: Transition to the second paradigm—adaptive influence. Discuss sequential seeding. Target: 1 minute 00 seconds -->
+
+---
+
+# Multiple Seeding: Maintenance Strategies
+
+## Perpetual Tracking of Influentials
+
+- Perpetually tracks influentials
+- Updates seed set $S_t$ at each time interval $t$
+- Uses **Interchange Heuristics** (local search optimization)
+- Swaps one node in/out based on marginal gain
+- Approximation guarantee: within $1/2$ of optimal
+- Complexity: $O(kn)$ amortized time per update
+
+<!-- Speaker Notes: Explain maintenance seeding and interchange heuristics. Target: 1 minute 00 seconds -->
+
+---
+
+# Multiple Seeding: Node Probing
+
+## Challenge: Networks with Unknown Topologies
+
+- Observation is costly
+- Select small subset of vertices to probe (observe neighborhoods)
+- Acquire maximal information for efficacious seeding
+
+<!-- Speaker Notes: Discuss the node probing challenge. Target: 1 minute 00 seconds -->
+
+---
+
+# Multiple Seeding: POMDP Framework
+
+## Partially Observable Markov Decision Process (POMDP)
+
+**Mandatory when network state is partially observable**
+
+- Models sequential decision-making rigorously
+- **Optimal Policy:** Maximizes expected long-term rewards
+- Integrates sequential observations
+- Maintains **belief state:** probability distribution across possible network configurations
+
+<!-- Speaker Notes: This is a great place to emphasize the need for computer science frameworks to handle real-world uncertainty. Target: 1 minute 30 seconds -->
+
+---
+
+# Critical Analysis: Theory vs. Practice
+
+## Critical Weakness: Epistemic Uncertainty
+
+Most efficient algorithms assume **ex post knowledge**—knowing future network structure before diffusion starts.
+
+**This is a critical deficiency for real-world applications.**
+
+## Real-World Deployment Challenges
+### HIV Awareness Case Study
+
+1. **Network Uncertainty:** Topology is hidden, requires continuous sampling and inference
+2. **Seed Activation Uncertainty:** Nodes may refuse to participate or comply
+3. **Influence Quantification:** Extremely difficult to measure subtle behavioral changes
+
+<!-- Speaker Notes: Dedicate this slide to the core weakness and use the case study to give it weight. Focus on the EX POST vs EX ANTE distinction. Target: 1 minute 30 seconds -->
+
+---
+
+# Critical Analysis: Conclusion
+
+## The Gap Between Theory and Practice
+
+Current methods excel in clean lab environments, but **often fail under real-world uncertainty**.
+
+<!-- Speaker Notes: Emphasize the conclusion about the gap between theory and practice. Target: 30 seconds -->
+
+---
+
+# Future Research Directions
+
+### 1. Ex Ante IM using Machine Learning
+- Develop **Link Prediction algorithms** using Graph Neural Networks (GNNs)
+- Forecast unknown future topology
+- Integrate ML directly into optimization pipeline
+
+### 2. Model Robustness
+- Quantify impact of **Model Misspecification** on real-world outcomes
+
+<!-- Speaker Notes: Discuss the first two future research directions. Target: 1 minute 00 seconds -->
+
+---
+
+# Future Research Directions (Continued)
+
+### 3. Algorithmic Optimization
+- Adapt **Reverse Reachable (RR) Sketches** for dynamic environments
+- Achieve near-linear scalability in temporal domain
+
+### 4. Influence Minimization
+- Explore dual problem (e.g., vaccination strategies)
+- Address complex ethical and computational deliberations
+
+<!-- Speaker Notes: Discuss algorithmic optimization and influence minimization. Target: 30 seconds -->
+
+---
+
+# Conclusions
+
+## Summary
+
+1. **Temporal networks are essential** for achieving verisimilitude
+2. **Dynamism annihilates** established theoretical properties of classical IM
+3. **Computational science community** has responded with:
+   - Scalable techniques (RR Sketches)
+   - Robust sequential frameworks (POMDPs)
+
+## Primary Unresolved Challenge
+
+The practical transition from **theoretical ex post models** to **robust ex ante solutions** capable of performing optimally under conditions of **pervasive uncertainty**.
+
+---
+
+## Thank You
+
+
+<!-- Speaker Notes: Conclude strongly and invite questions, making sure you hit the time target. Target: 1 minute 30 seconds -->
 
