@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{geometry}
+\usepackage{tabularx} % Required for the tabularx environment
+\usepackage{array}    % Required for extended column types (like m{})
+\usepackage{makecell} % Optional, but useful for multi-line cells
+
+% Set page margins to be a bit smaller for a wide table
+\geometry{a4paper, margin=1in}
+
+\begin{document}
+
+\section*{Project 4 Rubric}
+
+\renewcommand{\arraystretch}{1.5} % Increase row height for better readability
+
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}m{3cm}|X|X|X|X|c|}
+\hline
+\textbf{Criteria} & \multicolumn{4}{c|}{\textbf{Ratings}} & \textbf{Pts} \\
+\cline{2-5}
+\textbf{} & \multicolumn{1}{c|}{\textbf{25 pts / 15 pts / 10 pts}} & \multicolumn{1}{c|}{\textbf{20 pts / 10 pts / 7 pts}} & \multicolumn{1}{c|}{\textbf{10 pts / 5 pts}} & \multicolumn{1}{c|}{\textbf{0 pts}} & \textbf{} \\
+\hline
+\textbf{Problem Framing \& data context (25)} & \textbf{Excellent:} Clear goal; dataset/source stated; preprocessing choices justified & \textbf{Satisfactory:} Goal mostly clear; some context gaps & \textbf{Needs Work:} Unclear goal/context; missing data details & \textbf{Nothing to show} & 25 pts \\
+\hline
+\textbf{Methods and Justification (25)} & \textbf{Excellent:} Appropriate algorithms; parameters/resolution choices explained; limits noted & \textbf{Satisfactory:} Methods mostly appropriate; brief reasoning & \textbf{Needs Work:} Mismatched or unexplained methods/params & \textbf{Nothing to show} & 25 pts \\
+\hline
+\textbf{Results \& interpretation (25)} & \textbf{Excellent:} Metrics (modularity/Conductance/NMI/ARI, etc.) correct and compared; insights tied to structure & \textbf{Satisfactory:} Metrics mostly correct; some interpretation & \textbf{Needs Work:} Metrics dubious or little interpretation & \textbf{Nothing to show} & 25 pts \\
+\hline
+\textbf{Reproducibility \& clarity (15)} & \textbf{Excellent:} Figures readable, labeled; workflow traceable; code/results consistent & \textbf{Satisfactory:} Minor clarity issues & \textbf{Needs Work:} Hard to follow; missing labels or inconsistent outputs & \textbf{Nothing to show} & 15 pts \\
+\hline
+\textbf{Professionalism \& Communication (10)} & \textbf{Excellent:} Organized, on time; answers questions; credits sources/tools & \textbf{Satisfactory:} Minor timing/clarity issues & \textbf{Needs Work:} Disorganized; poor attribution & \textbf{Nothing to show} & 10 pts \\
+\hline
+\multicolumn{5}{|r|}{\textbf{Total Points:}} & \textbf{100} \\
+\hline
+\end{tabularx}
+
+\end{document}

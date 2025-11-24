@@ -2,8 +2,9 @@
 marp: true
 theme: default
 paginate: true
-header: 'Influence Maximization on Temporal Networks'
-footer: 'Lucas Ho'
+header: "Influence Maximization on Temporal Networks"
+footer: "Lucas Ho"
+math: mathjax
 style: |
   section {
     font-size: 24px;
@@ -22,7 +23,9 @@ style: |
 ---
 
 <!-- _class: lead -->
+
 # Influence Maximization on Temporal Networks
+
 ## A Review
 
 **Yanchenko, Murata, and Holme**
@@ -51,6 +54,7 @@ Networks are **not static**—they are inherently **temporal**. Links appear and
 ---
 
 # Influence Maximization: Problem Formulation
+
 ## Complexity and Models
 
 ## Formal Definition
@@ -83,6 +87,7 @@ We seek the optimal set $\mathbf{S^*}$ that maximizes expected influence $\sigma
 ## Key Properties
 
 The bedrock of static IM relies on:
+
 - **Monotonicity**
 - **Submodularity** (Principle of Diminishing Returns)
 
@@ -122,10 +127,6 @@ Network sequence: $G = (G_0, G_1, \dots, G_{T-1})$
 
 The mathematical guarantee is **forfeited** when applying the SIR model to temporal graphs with recovery ($\mu > 0$).
 
-## Practical Consequence
-
-We cannot rely on deterministic proof. We must use **empirical validation** for reliability.
-
 <!-- Speaker Notes: Explain why the previous proof fails. The key word is 'forfeited'—the guarantee is lost. Target: 1 minute 00 seconds -->
 
 ---
@@ -138,7 +139,32 @@ We cannot rely on deterministic proof. We must use **empirical validation** for 
 - Timing conflicts can cause crucial blockers to recover prematurely
 - Marginal gain becomes unpredictable, violating diminishing returns
 
+## Practical Consequence
+
+We cannot rely on deterministic proof. We must use **empirical validation** for reliability.
+
 <!-- Speaker Notes: Explain the mechanism of failure in detail. Target: 1 minute 00 seconds -->
+
+---
+
+# Single Seeding: Algorithmic Cost Comparison
+
+## Trade-off Between Accuracy and Speed
+
+Single Seeding algorithms are defined by a trade-off between accuracy and speed:
+
+| Method Category               | Example Complexity | Description                                          |
+| :---------------------------- | :----------------- | :--------------------------------------------------- |
+| **Monte Carlo (Baseline)**    | $O(nmkR)$          | High cost, high accuracy, requires many **R** runs.  |
+| **Probability Approximation** | $O(nmk)$           | Removes **R** factor, near-optimal performance.      |
+| **Reverse Reachable (RR)**    | Near-linear        | Highest efficiency for massive graphs.               |
+| **Node Ranking Heuristics**   | $O(m)$             | Fastest, but provides **no theoretical guarantees**. |
+
+## The Challenge
+
+For small networks, we choose the computationally expensive Monte Carlo method. For the massive scale of online social networks, we must move toward the $O(m)$ heuristics or near-linear RR sketches.
+
+<!-- Speaker Notes: Present the trade-off table and explain the challenge of choosing the right method for different network scales. Target: 1 minute 30 seconds -->
 
 ---
 
@@ -234,6 +260,36 @@ Strategy evolves across time steps.
 
 ---
 
+# Paradigm Comparison: Strategic Implications
+
+## When to Choose One Paradigm Over the Other
+
+The decision rests on three strategic factors:
+
+### Budget Constraint
+
+- **Single Seeding:** Ideal for one-time, limited-budget campaigns (e.g., a one-day advertisement), as the cost is fixed at $k$ seeds
+- **Multiple Seeding:** Better for sustained campaigns, as the total seeding budget is $k \times T$ (or $k$ seeds per time step)
+
+<!-- Speaker Notes: Discuss budget constraints as the first strategic factor. Target: 30 seconds -->
+
+---
+
+# Paradigm Comparison: Strategic Implications (Continued)
+
+### Model Sensitivity
+
+- Sequential Seeding performs best with models like **IC/SI** (where a node spreads once) as it maximizes unique opportunities
+- Performs poorly with **LT models**, which rely on influence accumulation
+
+### Network Knowledge
+
+- Maintenance Seeding implicitly requires some knowledge of the network's future or assumes fast observability to effectively run the interchange heuristic at each step
+
+<!-- Speaker Notes: Discuss model sensitivity and network knowledge requirements. Target: 1 minute 00 seconds -->
+
+---
+
 # Multiple Seeding: Node Probing
 
 ## Challenge: Networks with Unknown Topologies
@@ -261,6 +317,39 @@ Strategy evolves across time steps.
 
 ---
 
+# The Critical Role of Temporal Time Scales
+
+## Two Types of Time
+
+A critical theoretical finding: the distinction between two types of time, and how the researcher's choice affects the outcome.
+
+### Extrinsic Time
+
+Based on absolute, clock-based units, such as seconds or hours between interactions.
+
+### Intrinsic Time
+
+Based purely on network events, such as the number of structural changes or transitions in the edge set.
+
+<!-- Speaker Notes: Explain the distinction between extrinsic and intrinsic time. Target: 1 minute 00 seconds -->
+
+---
+
+# Temporal Time Scales: Research Finding
+
+## Impact on Diffusion Behavior
+
+Diffusion behavior is **highly sensitive** to this choice:
+
+- **Extrinsic Time:** Topological changes in the network greatly affect diffusion
+- **Intrinsic Time:** The diffusion mechanism itself is the dominant factor
+
+**Time scale definition is not a mere detail—it fundamentally dictates the model's behavior.**
+
+<!-- Speaker Notes: Emphasize how this choice fundamentally affects model behavior. Target: 1 minute 00 seconds -->
+
+---
+
 # Critical Analysis: Theory vs. Practice
 
 ## Critical Weakness: Epistemic Uncertainty
@@ -270,6 +359,7 @@ Most efficient algorithms assume **ex post knowledge**—knowing future network 
 **This is a critical deficiency for real-world applications.**
 
 ## Real-World Deployment Challenges
+
 ### HIV Awareness Case Study
 
 1. **Network Uncertainty:** Topology is hidden, requires continuous sampling and inference
@@ -293,28 +383,33 @@ Current methods excel in clean lab environments, but **often fail under real-wor
 # Future Research Directions
 
 ### 1. Ex Ante IM using Machine Learning
-- Develop **Link Prediction algorithms** using Graph Neural Networks (GNNs)
-- Forecast unknown future topology
-- Integrate ML directly into optimization pipeline
 
-### 2. Model Robustness
-- Quantify impact of **Model Misspecification** on real-world outcomes
+- Develop **Link Prediction algorithms** powered by Graph Neural Networks (GNNs)
+- Keep the prediction stage lightweight so ML gains outweigh IM runtime cost
+- Integrate these forecasts directly into the influence maximization pipeline
 
-<!-- Speaker Notes: Discuss the first two future research directions. Target: 1 minute 00 seconds -->
+### 2. Algorithmic Optimization
+
+- Adapt **Reverse Reachable (RR) Sketches** for dynamic environments
+- Push toward near-linear scalability on temporal graphs
+
+<!-- Speaker Notes: Emphasize ML forecasting plus runtime control, then the need to extend RR sketches to dynamic graphs. Target: 1 minute 00 seconds -->
 
 ---
 
 # Future Research Directions (Continued)
 
-### 3. Algorithmic Optimization
-- Adapt **Reverse Reachable (RR) Sketches** for dynamic environments
-- Achieve near-linear scalability in temporal domain
+### 3. Influence Minimization
 
-### 4. Influence Minimization
-- Explore dual problem (e.g., vaccination strategies)
-- Address complex ethical and computational deliberations
+- Explore the dual problem (e.g., vaccination strategies)
+- Balance vaccinating the most vulnerable vs. the most connected—an ethical and computational tension
 
-<!-- Speaker Notes: Discuss algorithmic optimization and influence minimization. Target: 30 seconds -->
+### 4. Uncertainty Quantification
+
+- Produce uncertainty measures for recommended seed sets
+- Report how sensitive optimal sets are to noise or small data errors
+
+<!-- Speaker Notes: Cover the vaccination trade-offs and the need to quantify uncertainty in seed recommendations. Target: 30 seconds -->
 
 ---
 
@@ -336,6 +431,4 @@ The practical transition from **theoretical ex post models** to **robust ex ante
 
 ## Thank You
 
-
 <!-- Speaker Notes: Conclude strongly and invite questions, making sure you hit the time target. Target: 1 minute 30 seconds -->
-
