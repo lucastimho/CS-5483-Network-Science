@@ -122,9 +122,6 @@ Network sequence: $G = (G_0, G_1, \dots, G_{T-1})$
 
 The mathematical guarantee is **forfeited** when applying the SIR model to temporal graphs with recovery ($\mu > 0$).
 
-## Practical Consequence
-
-We cannot rely on deterministic proof. We must use **empirical validation** for reliability.
 
 <!-- Speaker Notes: Explain why the previous proof fails. The key word is 'forfeited'—the guarantee is lost. Target: 1 minute 00 seconds -->
 
@@ -137,6 +134,10 @@ We cannot rely on deterministic proof. We must use **empirical validation** for 
 - Recovered nodes (state R) function as **irreversible path obstructions**
 - Timing conflicts can cause crucial blockers to recover prematurely
 - Marginal gain becomes unpredictable, violating diminishing returns
+
+## Practical Consequence
+
+We cannot rely on deterministic proof. We must use **empirical validation** for reliability.
 
 <!-- Speaker Notes: Explain the mechanism of failure in detail. Target: 1 minute 00 seconds -->
 
