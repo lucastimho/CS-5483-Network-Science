@@ -1,9 +1,3 @@
-Spoken Presentation Script: Influence Maximization on Temporal Networks
-
-Title & Introduction (Target: 1 minute 30 seconds)
-
-(Speaker Notes: Begin with a greeting and introduction. Speak clearly and confidently about the problem.)
-
 Good day. My name is Lucas and I will be presenting a formal review of Influence Maximization on Temporal Networks, based on the work by Yanchenko, Murata, and Holme.
 
 --- SLIDE ---
@@ -15,10 +9,6 @@ The core challenge is that the networks we study—whether they are social conne
 This presentation focuses on the challenges and algorithmic resolutions required to execute IM in these dynamically varying temporal networks. We will cover the two main paradigms, examine their mathematical proofs, and critically assess the failure points of deployment in the real world.
 
 --- SLIDE ---
-
-The IM Problem: Complexity and Models (Target: 2 minutes 00 seconds)
-
-(Speaker Notes: Define the IM function and immediately state the complexity class challenges.)
 
 Let's begin with the formal definition. We are attempting to determine the optimal set $\mathbf{S^*}$ that maximizes the expected influence, $\sigma(\mathbf{S})$. This is computationally severe.
 
@@ -40,17 +30,13 @@ The Linear Threshold (LT) model, an accumulation model where a node activates on
 
 --- SLIDE ---
 
-The Static Foundation: Submodularity and the Greedy Guarantee (Target: 2 minutes 30 seconds)
-
-(Speaker Notes: Slow down here. This is the mathematical core. Define submodularity using the simple concept of diminishing returns, then present the formula.)
-
 The bedrock of static IM relies on two crucial properties of the influence function, $\sigma(\mathbf{S})$: Monotonicity and Submodularity.
 
 Submodularity is the Principle of Diminishing Returns. It dictates that the marginal gain—that is, the additional influence obtained by adding a vertex $v$ to a seed set—must decrease as the seed set grows larger.
 
 --- SLIDE ---
 
-This submodularity property grants us an incredible tool: the Greedy Algorithm. By consistently choosing the vertex that offers the maximal marginal gain in the current step, we are given a powerful Mathematical Guarantee:
+This submodularity property grants us an incredible tool: the Greedy Algorithm. By consistently choosing the vertex that offers the maximal marginal gain in the current step, we are given a powerful Mathematical Guarantee that you see here.
 
 $$\sigma(S_{greedy}) \ge \left(1 - \frac{1}{e}\right) \cdot \sigma(S_{opt}) \approx 63.2\% \text{ of the global optimum}$$
 
@@ -58,25 +44,29 @@ The core implication is that this computationally efficient greedy choice assure
 
 --- SLIDE ---
 
-Temporal Challenges: Submodularity Breakdown (Target: 1 minute 30 seconds)
-
-(Speaker Notes: Explain why the previous proof fails. The key word is 'forfeited'—the guarantee is lost.)
-
 Now we introduce the temporal dimension: the network sequence $G = (G_0, G_1, \dots, G_{T-1})$. This dynamism is where the theoretical elegance breaks down.
 
 The most critical finding is that the mathematical guarantee is forfeited when we apply the SIR model to temporal graphs under any condition where recovery is possible ($\mu > 0$).
 
 --- SLIDE ---
 
+Why does the guarantee fail?
+
 The Mechanism of Failure involves the recovered node (state R), which functions as an irreversible path obstruction. If adding a new seed vertex causes a specific timing conflict that leads to a crucial blocker recovering prematurely, the marginal gain can behave unpredictably, thus violating the diminishing returns principle.
+
+This means that the optimal path is not always "greedy"—sometimes, adding a new node to a small set can accidentally lead to a worse outcome than adding it to a larger set later on.
 
 The Practical Consequence is profound: we cannot rely on deterministic proof. Instead, we must rely upon empirical validation—checking real-world performance—to establish the reliability of the greedy heuristic in these dynamic regimes.
 
 --- SLIDE ---
 
-Paradigm 1: Single Seeding - Baseline and Approximation (Target: 2 minutes 00 seconds)
+Single Seeding algorithms are defined by a trade-off between accuracy and speed, as seen in Table 1 from the paper.
 
-(Speaker Notes: Introduce the first paradigm: choosing all seeds at once. Contrast the two methods shown here.)
+The challenge is clear: For small networks, we choose the computationally expensive Monte Carlo method. For the massive scale of online social networks, we must move toward the $O(m)$ heuristics or near-linear RR sketches.
+
+--- SLIDE ---
+
+Paradigm 1: Single Seeding - Baseline and Approximation (Target: 2 minutes 00 seconds)
 
 We now turn to the two main paradigms of temporal IM. Paradigm 1 is Single Seeding, where all $k$ seed nodes are activated at $t=0$.
 
@@ -87,10 +77,6 @@ The Monte Carlo Greedy Baseline is the most accurate procedure. It relies on mul
 To overcome this, we use Probability-based Approximation. This method avoids full MC simulation by utilizing a dynamic recurrence relation to calculate the probability of activation $\pi_i(t)$. This is based only on the activation states of the temporal neighbors from the previous step. This strategy achieves a significant complexity reduction to approximately $O(nmk)$, offering near-optimal performance at a much greater speed.
 
 --- SLIDE ---
-
-Paradigm 1: Single Seeding - Scalability and Heuristics (Target: 2 minutes 30 seconds)
-
-(Speaker Notes: Discuss the most complex (RR Sketches) and the fastest (Heuristics) methods.)
 
 For true scalability, we look to Reverse Reachable (RR) Sketches. This methodology is designed to process massive graph structures efficiently.
 
@@ -104,8 +90,6 @@ Finally, Node Ranking Heuristics completely bypass the need for influence calcul
 
 Paradigm 2: Sequential and Maintenance Seeding (Target: 2 minutes 00 seconds)
 
-(Speaker Notes: Transition to the second paradigm—adaptive influence.)
-
 Paradigm 2 is Multiple Seeding, where strategy evolves across time steps.
 
 Sequential Seeding focuses on the optimal timing for a fixed set of seeds. Research indicates that the staggered, sequential activation of seeds—allowing for the dissipation of prior influence before the introduction of the next—is often the optimal strategy for exploiting dynamic linkages.
@@ -116,9 +100,19 @@ Maintenance Seeding, on the otherhand, is about perpetually tracking influential
 
 --- SLIDE ---
 
-Paradigm 2: Node Probing and POMDP (Target: 2 minutes 30 seconds)
+When should a practitioner choose one paradigm over the other? The decision rests on three strategic factors:
 
-(Speaker Notes: This is a great place to emphasize the need for computer science frameworks to handle real-world uncertainty.)
+1. Budget Constraint: Single Seeding is ideal for one-time, limited-budget campaigns (e.g., a one-day advertisement), as the cost is fixed at $k$ seeds. Multiple Seeding is better for sustained campaigns, as the total seeding budget is $k \times T$ (or $k$ seeds per time step).
+
+--- SLIDE ---
+
+2. Model Sensitivity: Sequential Seeding performs best with models like IC/SI (where a node spreads once) as it maximizes unique opportunities. It performs poorly with LT models, which rely on influence accumulation.
+
+and 3. Network Knowledge: Maintenance Seeding implicitly requires some knowledge of the network's future or assumes fast observability to effectively run the interchange heuristic at each step.
+
+--- SLIDE ---
+
+Paradigm 2: Node Probing and POMDP (Target: 2 minutes 30 seconds)
 
 A highly practical challenge is Node Probing, which addresses networks with inherently unknown topologies. Since observation is costly, the objective is to select a small subset of vertices to probe—that is, observing their current neighborhoods—in order to acquire maximal information necessary for efficacious seeding.
 
@@ -130,9 +124,17 @@ The optimal Policy is derived by maximizing the expected long-term rewards. This
 
 --- SLIDE ---
 
-Critical Analysis: The Gap Between Theory and Practice (Target: 2 minutes 00 seconds)
+A critical theoretical finding in the paper is the distinction between two types of time, and how the researcher’s choice affects the outcome:
 
-(Speaker Notes: Dedicate this slide to the core weakness and use the case study to give it weight. Focus on the EX POST vs EX ANTE distinction.)
+Extrinsic Time is based on absolute, clock-based units, such as seconds or hours between interactions.
+
+And Intrinsic Time is based purely on network events, such as the number of structural changes or transitions in the edge set.
+
+--- SLIDE ---
+
+Research shows that diffusion behavior is highly sensitive to this choice. When using Extrinsic Time, the topological changes in the network greatly affect the diffusion. However, when using Intrinsic Time, the diffusion mechanism itself is the dominant factor. This proves that time scale definition is not a mere detail—it fundamentally dictates the model's behavior.
+
+--- SLIDE ---
 
 We must now address the critical weakness separating theoretical achievement from practical success: Epistemic Uncertainty.
 
@@ -152,27 +154,19 @@ In short, current methods excel in a clean lab environment, but often fail under
 
 --- SLIDE ---
 
-Slide 10: Future Research Directions (Target: 1 minute 30 seconds)
-
-(Speaker Notes: This slide outlines where the research must go to close the gap discussed in Slide 9.)
-
 This leads us directly to the Key Future Research Directions required to bridge this gap:
 
-Ex Ante IM using Machine Learning: We need to develop Link Prediction algorithms, often leveraging Graph Neural Networks (GNNs), to reliably forecast the unknown future topology. This integrates machine learning directly into the optimization pipeline.
+1. Ex Ante IM using Machine Learning: We need to develop Link Prediction algorithms, often leveraging Graph Neural Networks (GNNs). While GNNs are powerful, their computational cost must be managed so the prediction step doesn't outweigh the IM runtime benefit. This integrates machine learning directly into the optimization pipeline.
 
-Model Robustness: It is essential to quantify the impact of Model Misspecification—choosing the wrong diffusion model—on real-world outcomes.
-
---- SLIDE ---
-
-Algorithmic Optimization: The continued adaptation of Reverse Reachable (RR) Sketches for the dynamic environment is required to finally bring near-linear scalability to the temporal domain.
-
-Influence Minimization: Finally, we must explore the dual problem, such as optimizing vaccination strategies, which presents complex ethical and computational deliberations.
+2. Algorithmic Optimization: The continued adaptation of Reverse Reachable (RR) Sketches for the dynamic environment is required to finally bring near-linear scalability to the temporal domain.
 
 --- SLIDE ---
 
-Final Conclusion (Target: 1 minute 30 seconds)
+3. Influence Minimization: We must explore the dual problem, such as optimizing vaccination strategies. The opposing goals—vaccinating the most vulnerable versus vaccinating the most highly connected—present complex ethical and computational deliberations.
 
-(Speaker Notes: Conclude strongly and invite questions, making sure you hit the time target.)
+and 4. Uncertainty Quantification: Research must deliver measures of uncertainty for optimal seed sets, telling practitioners not just which set is best, but how sensitive that choice is to small errors in the data.
+
+--- SLIDE ---
 
 In summary, the integration of temporal networks is essential for achieving verisimilitude, but this dynamism irrevocably annihilates the established theoretical properties of the classical IM problem.
 
